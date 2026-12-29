@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from './AuthContext';
+import { ACTIVATION_BALANCE, ACTIVATION_INVOICE, CLIENT_ACCOUNT_URL, isWorkspaceActivationCleared } from '../lib/activation';
 
 export default function AuthPage() {
   const { mode = 'sign-in' } = useParams();
@@ -51,8 +52,8 @@ export default function AuthPage() {
     }
   };
 
-  if (mode === 'setup-required') {
-    return <AuthFrame><div className="auth-message"><LockKeyhole size={34}/><h1>Secure workspace setup required</h1><p>The public IWW site is online, but the dedicated IWW Supabase public variables are not configured in this deployment.</p><Link to="/" className="app-button secondary"><ArrowLeft size={16}/> Public site</Link></div></AuthFrame>;
+  if (mode === 'access-restricted' || mode === 'setup-required' || !isWorkspaceActivationCleared) {
+    return <AuthFrame><div className="auth-message"><LockKeyhole size={34}/><h1>Access restricted</h1><p>Your Infinite Wealth &amp; Well-Being project setup is complete and your public site is online. Workspace access is restricted until the outstanding {ACTIVATION_BALANCE} activation balance (invoice {ACTIVATION_INVOICE}) is cleared. Once it clears, your workspace access opens.</p><a href={CLIENT_ACCOUNT_URL} className="app-button primary">View client account</a><Link to="/" className="app-button secondary"><ArrowLeft size={16}/> Public site</Link></div></AuthFrame>;
   }
 
   const copy = {
