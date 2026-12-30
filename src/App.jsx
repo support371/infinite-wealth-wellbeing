@@ -13,34 +13,31 @@ import StorePage from './StorePage';
 const LEONARD = "https://base44.app/api/apps/69d42975b7b1794c3dc01661/files/mp/public/69d42975b7b1794c3dc01661/74db28267_file_30.jpg";
 
 const I = {
-  hero1:     'https://images.unsplash.com/photo-1545389336-cf090694435e?w=1800&q=85',
-  heroA:     'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80',
-  heroB:     'https://images.unsplash.com/photo-1552581234-26160f608093?w=900&q=80',
+  hero1:     '/media/redesign/wealth-plan.webp',
+  heroA:     '/media/redesign/wellbeing-session.webp',
+  heroB:     '/media/redesign/community-circle.webp',
   about1:    'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1400&q=85',
   about2:    'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=900&q=80',
-  wealth:    'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1400&q=85',
+  wealth:    '/media/redesign/wealth-plan.webp',
   invest:    'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=85',
   protect:   'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1400&q=85',
   educate:   'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1400&q=85',
   business:  'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1400&q=85',
-  community: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1400&q=85',
+  community: '/media/redesign/community-circle.webp',
   coaching:  'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1400&q=85',
   prayer:    'https://images.unsplash.com/photo-1510325081338-c5d95dfa1b39?w=1400&q=85',
-  healing:   'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1400&q=85',
-  herbal:    'https://images.unsplash.com/photo-1515023115689-589c33041d3c?w=1400&q=85',
+  healing:   '/media/redesign/wellbeing-session.webp',
+  herbal:    '/media/redesign/herbal-consultation.webp',
   nature:    'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1400&q=85',
   sound:     'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1400&q=85',
   retreat:   'https://images.unsplash.com/photo-1492538368677-f6e0afe31dcc?w=1400&q=85',
-  energy:    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=85',
+  energy:    '/media/redesign/wellbeing-session.webp',
   mental:    'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=1400&q=85',
   trust:     'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1400&q=85',
   summit:    'https://images.unsplash.com/photo-1517637382994-f02da38c6728?w=1400&q=85',
-  members:   'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1400&q=85',
+  members:   '/media/redesign/community-circle.webp',
   prog2:     'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=900&q=80',
   prog3:     'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=80',
-  t1: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80',
-  t2: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=500&q=80',
-  t3: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80',
 };
 
 const FILM = {
@@ -343,6 +340,21 @@ function Layout({ children }) {
   return <><Navbar/><main>{children}</main><Footer/></>;
 }
 
+function HeroFilm() {
+  const videoRef = useRef(null);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => undefined);
+      else video.pause();
+    }, { threshold: 0.15 });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+  return <video ref={videoRef} src="/media/redesign/hero-30s.mp4" poster={I.hero1} autoPlay muted loop playsInline preload="auto" aria-label="Infinite Wealth and Well-being community introduction" />;
+}
+
 function ServiceFilm({ film, poster, label, variant = 'card', controls = false }) {
   const videoRef = useRef(null);
 
@@ -488,7 +500,7 @@ function Home() {
     <Layout>
       {/* HERO */}
       <section className="hero">
-        <div className="hero-media"><img src={I.hero1} alt="Infinite Wealth & Well-being" loading="eager"/></div>
+        <div className="hero-media"><HeroFilm/></div>
         <div className="hero-overlay"/>
         <div className="hero-noise"/>
         <div className="hero-aside">
@@ -510,16 +522,8 @@ function Home() {
             <Link to="/membership/apply" className="btn btn-gold btn-lg">Begin Your Journey <ArrowRight size={18}/></Link>
             <Link to="/about" className="btn btn-ghost btn-lg">Our Story</Link>
           </div>
-          <div className="hero-metrics">
-            {[{val:'5',sup:'K+',label:'Community Members'},{val:'12',sup:'+',label:'Healing Modalities'},{val:'$2.4',sup:'M',label:'Wealth Guided'},{val:'98',sup:'%',label:'Satisfaction'}].map((m,i)=>(
-              <React.Fragment key={m.label}>
-                {i>0 && <div className="hero-metrics-divider"/>}
-                <div className="hero-metric">
-                  <div className="hero-metric-value">{m.val}<span>{m.sup}</span></div>
-                  <div className="hero-metric-label">{m.label}</div>
-                </div>
-              </React.Fragment>
-            ))}
+          <div className="hero-focus" aria-label="Focus areas">
+            {['Wealth guidance','Holistic well-being','Community support','Hartford, CT'].map(f=><span key={f}>{f}</span>)}
           </div>
         </div>
         <div className="hero-scroll-cue"><div className="scroll-line"/><span className="scroll-text">Scroll</span></div>
@@ -542,7 +546,7 @@ function Home() {
       <section className="section-xs">
         <div className="container">
           <div className="stats-row">
-            {[{val:'5,200',sup:'',label:'Active Members'},{val:'120',sup:'+',label:'Wealth Plans'},{val:'12',sup:'+',label:'Healing Modalities'},{val:'98',sup:'%',label:'Satisfaction'}].map(s=>(
+            {[{val:'Wealth',sup:'',label:'Guidance & Planning'},{val:'Well-being',sup:'',label:'Holistic Support'},{val:'Community',sup:'',label:'Connection & Learning'},{val:'Hartford',sup:'',label:'Connecticut Roots'}].map(s=>(
               <div className="stat-cell" key={s.label}><div className="stat-value">{s.val}<sup>{s.sup}</sup></div><div className="stat-label">{s.label}</div></div>
             ))}
           </div>
@@ -556,7 +560,7 @@ function Home() {
             <div className="img-composition">
               <img src={LEONARD} alt="Leonard M. Diana" className="img-composition-main"/>
               <img src={I.community} alt="" className="img-composition-accent"/>
-              <div className="img-composition-badge"><div className="img-composition-badge-num">12+</div><div className="img-composition-badge-text">Years of<br/>Service</div></div>
+              <div className="img-composition-badge"><div className="img-composition-badge-num">IW</div><div className="img-composition-badge-text">Wealth &<br/>Well-being</div></div>
             </div>
             <div className="content-block">
               <span className="label">Our Founder</span>
@@ -688,26 +692,25 @@ function Home() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
+      {/* HOW MEMBERSHIP WORKS */}
       <section className="section section-ivory">
         <div className="container">
           <div className="section-head centered">
-            <span className="label">Member Stories</span>
+            <span className="label">Getting Started</span>
             <div className="divider center"><div className="divider-line"/><div className="divider-dot"/><div className="divider-line"/></div>
-            <h2>Lives Transformed</h2>
+            <h2>How Membership Works</h2>
+            <p>A clear path from first conversation to a supported plan for wealth and well-being.</p>
           </div>
           <div className="testimonial-grid">
             {[
-              {text:"Leonard's wealth advisory moved my family from confusion to a clear 10-year plan. We paid off $40K in debt and started investing — all within 18 months.",name:'Amara Johnson',role:'Wealth Member',img:I.t1},
-              {text:"The spiritual healing and herbal protocols gave me back energy I hadn't felt in years. Faith and natural medicine working together — unlike anything I've experienced.",name:'Marcus Williams',role:'Guardian Member',img:I.t2,scripture:'Isaiah 53:5'},
-              {text:"I came for the financial workshops and stayed for the community. Having both wealth strategy and holistic well-being in one place is genuinely life-changing.",name:'Dr. Priya S.',role:'Member since 2024',img:I.t3},
+              {step:'01',title:'Apply & Connect',text:'Tell us where you are and what you want to build — financially, physically, and spiritually. Membership begins with a real conversation.'},
+              {step:'02',title:'Build Your Plan',text:'Work through wealth guidance and well-being support together, so your money plan and your health plan strengthen each other.'},
+              {step:'03',title:'Grow With Community',text:'Learn, practise, and stay accountable inside a community rooted in Hartford, CT, with guidance at every stage.'},
             ].map(t=>(
-              <div className="testimonial-card" key={t.name}>
-                <div className="t-stars">{[...Array(5)].map((_,i)=><svg key={i} viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.92 5.33L10 13.17l-4.78 2.55.92-5.33L2.27 6.62l5.34-.78z"/></svg>)}</div>
-                <div className="t-mark">"</div>
+              <div className="testimonial-card" key={t.step}>
+                <div className="t-mark">{t.step}</div>
+                <h3 style={{marginBottom:12}}>{t.title}</h3>
                 <p className="t-text">{t.text}</p>
-                {t.scripture && <div className="t-scripture">{t.scripture}</div>}
-                <div className="t-author"><img src={t.img} alt={t.name} className="t-avatar"/><div><div className="t-name">{t.name}</div><div className="t-role">{t.role}</div></div></div>
               </div>
             ))}
           </div>
@@ -831,7 +834,7 @@ function AboutImpact() {
       <section className="section">
         <div className="container">
           <div className="stats-row">
-            {[{val:'5,200',sup:'',label:'Active Members'},{val:'120',sup:'+',label:'Wealth Plans'},{val:'$2.4',sup:'M',label:'Wealth Guided'},{val:'98',sup:'%',label:'Satisfaction'}].map(s=>(
+            {[{val:'Wealth',sup:'',label:'Guidance & Planning'},{val:'Well-being',sup:'',label:'Holistic Support'},{val:'Community',sup:'',label:'Connection & Learning'},{val:'Hartford',sup:'',label:'Connecticut Roots'}].map(s=>(
               <div className="stat-cell" key={s.label}><div className="stat-value">{s.val}<sup>{s.sup}</sup></div><div className="stat-label">{s.label}</div></div>
             ))}
           </div>

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/decode-media.mjs && vite build",
     "preview": "vite preview",
     "api": "node services/api/src/index.js",
     "lint": "eslint . --max-warnings=0",
