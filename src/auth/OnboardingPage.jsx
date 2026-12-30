@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Building2, CheckCircle2, UserRound, Users } from 'lucide-react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
+import { isWorkspaceActivationCleared } from '../lib/activation';
 
 export default function OnboardingPage() {
   const auth = useAuth();
@@ -20,6 +21,7 @@ export default function OnboardingPage() {
     return () => { active = false; };
   }, [auth.user, getPendingInvitations, step]);
 
+  if (!isWorkspaceActivationCleared) return <Navigate to="/auth/access-restricted" replace/>;
   if (auth.loading) return <div className="app-state app-loading"><span className="spinner"/>Preparing onboarding…</div>;
   if (!auth.user) return <Navigate to="/auth/sign-in" replace/>;
   if (auth.profile?.onboarding_completed && auth.activeMembership) return <Navigate to="/workspaces" replace/>;
