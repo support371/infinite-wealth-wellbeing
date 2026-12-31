@@ -53,6 +53,30 @@ const VIDEO = {
   soundTherapy: '/media/videos/sound-therapy.mp4',
   emotionalWellness: '/media/videos/emotional-wellness.mp4',
   holisticCoaching: '/media/videos/holistic-coaching.mp4',
+  membershipJourney: '/media/videos/membership-journey.mp4',
+  founderWelcome: '/media/videos/founder-welcome.mp4',
+  wealthOverview: '/media/videos/wealth-overview.mp4',
+  wellbeingOverview: '/media/videos/wellbeing-overview.mp4',
+  aboutStory: '/media/videos/about-story.mp4',
+  ministryPrayer: '/media/videos/ministry-prayer.mp4',
+  programsEvents: '/media/videos/programs-events.mp4',
+  donateCommunity: '/media/videos/donate-community.mp4',
+};
+/* Every card gets its own tailored video; no video repeats on a page.
+   Service detail pages: hero = that service, card = next service in its lane. */
+const NEXT_VIDEO = {
+  [VIDEO.wealthEmpowerment]: [VIDEO.investmentStrategy, 'Investment Strategy'],
+  [VIDEO.investmentStrategy]: [VIDEO.assetProtection, 'Asset Protection'],
+  [VIDEO.assetProtection]: [VIDEO.financialEducation, 'Financial Education'],
+  [VIDEO.financialEducation]: [VIDEO.businessWealth, 'Business Wealth'],
+  [VIDEO.businessWealth]: [VIDEO.communityProsperity, 'Community Prosperity'],
+  [VIDEO.communityProsperity]: [VIDEO.wealthOverview, 'Wealth Services Overview'],
+  [VIDEO.spiritualHealing]: [VIDEO.energyWellness, 'Energy & Body Wellness'],
+  [VIDEO.energyWellness]: [VIDEO.herbalMedicine, 'Herbal & Natural Medicine'],
+  [VIDEO.herbalMedicine]: [VIDEO.soundTherapy, 'Sound & Vibration Therapy'],
+  [VIDEO.soundTherapy]: [VIDEO.emotionalWellness, 'Emotional & Mental Health'],
+  [VIDEO.emotionalWellness]: [VIDEO.holisticCoaching, 'Holistic Coaching'],
+  [VIDEO.holisticCoaching]: [VIDEO.wellbeingOverview, 'Well-being Services Overview'],
 };
 
 /* ═══════════════════════════════════════════════
@@ -389,10 +413,10 @@ function ServiceVideo({ video, poster, label, variant = 'card' }) {
 
 function VideoShowcase() {
   const items = [
-    {video:VIDEO.wealthEmpowerment, poster:I.wealth, label:'Wealth Empowerment', href:'/wealth/empowerment'},
-    {video:VIDEO.herbalMedicine, poster:I.herbal, label:'Herbal & Natural Medicine', href:'/wellbeing/herbal'},
-    {video:VIDEO.communityProsperity, poster:I.community, label:'Community Prosperity', href:'/wealth/community'},
-    {video:VIDEO.holisticCoaching, poster:I.coaching, label:'Holistic Coaching', href:'/wellbeing/coaching'},
+    {video:VIDEO.businessWealth, poster:I.business, label:'Business Wealth', href:'/wealth/business'},
+    {video:VIDEO.emotionalWellness, poster:I.mental, label:'Emotional & Mental Health', href:'/wellbeing/mental'},
+    {video:VIDEO.membershipJourney, poster:I.members, label:'Your Membership Journey', href:'/membership/apply'},
+    {video:VIDEO.founderWelcome, poster:I.community, label:'Welcome from Our Founder', href:'/about/founder'},
   ];
   return (
     <section className="section video-showcase">
@@ -486,8 +510,8 @@ function ServicePage({ img, video, label, breadcrumb, title, titleEm, sub, am, i
               </div>
             </div>
             <div className="service-detail-media">
-              <ServiceVideo video={video} poster={img} label={`${title} ${titleEm || ''}`} variant="detail"/>
-              <p className="service-video-note">Playing automatically — tap “Tap for sound” for audio and controls.</p>
+              <ServiceVideo video={(NEXT_VIDEO[video]||[video])[0]} poster={img} label={`Next: ${(NEXT_VIDEO[video]||[])[1] || title}`} variant="detail"/>
+              <p className="service-video-note">Next in your journey: {(NEXT_VIDEO[video]||[])[1] || title} — playing automatically, tap “Tap for sound” for audio.</p>
             </div>
           </div>
         </div>
@@ -779,7 +803,7 @@ function Home() {
 function About() {
   return (
     <Layout>
-      <PageHero img={I.about1} label="About Us" title="One Vision." titleEm="Two Dimensions." sub="Infinite Wealth & Well-being is the unified expression of Leonard M. Diana's life work — professional wealth management and sacred healing, under one roof." breadcrumb={[{label:'About',href:'/about'}]}/>
+      <PageHero img={I.about1} video={VIDEO.aboutStory} label="About Us" title="One Vision." titleEm="Two Dimensions." sub="Infinite Wealth & Well-being is the unified expression of Leonard M. Diana's life work — professional wealth management and sacred healing, under one roof." breadcrumb={[{label:'About',href:'/about'}]}/>
       <section className="section">
         <div className="container">
           <div className="split split-2-3">
@@ -833,7 +857,7 @@ function About() {
 function AboutFounder() {
   return (
     <Layout>
-      <PageHero img={LEONARD} label="Our Founder" title="Leonard M. Diana" titleEm="Full Story." sub="Minister, wealth strategist, holistic practitioner, and Alignable Alliance Ambassador of Hartford, CT." breadcrumb={[{label:'About',href:'/about'},{label:'Leonard M. Diana',href:'/about/founder'}]}/>
+      <PageHero img={LEONARD} video={VIDEO.founderWelcome} label="Our Founder" title="Leonard M. Diana" titleEm="Full Story." sub="Minister, wealth strategist, holistic practitioner, and Alignable Alliance Ambassador of Hartford, CT." breadcrumb={[{label:'About',href:'/about'},{label:'Leonard M. Diana',href:'/about/founder'}]}/>
       <section className="section">
         <div className="container" style={{maxWidth:900,margin:'0 auto'}}>
           {[
@@ -859,7 +883,7 @@ function AboutFounder() {
 function AboutImpact() {
   return (
     <Layout>
-      <PageHero img={I.community} label="Community Impact" title="Hartford &amp; Beyond." titleEm="" sub="How Infinite Wealth & Well-being is changing lives across the Hartford community and growing nationally." breadcrumb={[{label:'About',href:'/about'},{label:'Community Impact',href:'/about/impact'}]}/>
+      <PageHero img={I.community} video={VIDEO.donateCommunity} label="Community Impact" title="Hartford &amp; Beyond." titleEm="" sub="How Infinite Wealth & Well-being is changing lives across the Hartford community and growing nationally." breadcrumb={[{label:'About',href:'/about'},{label:'Community Impact',href:'/about/impact'}]}/>
       <section className="section">
         <div className="container">
           <div className="stats-row">
@@ -1027,7 +1051,7 @@ function WealthCommunity() {
 function Wealth() {
   return (
     <Layout>
-      <PageHero img={I.wealth} video={VIDEO.wealthEmpowerment} label="Wealth Services" title="Build. Protect." titleEm="Grow." sub="Six comprehensive wealth service domains designed to create lasting prosperity for every member." breadcrumb={[{label:'Wealth',href:'/wealth'}]}/>
+      <PageHero img={I.wealth} video={VIDEO.wealthOverview} label="Wealth Services" title="Build. Protect." titleEm="Grow." sub="Six comprehensive wealth service domains designed to create lasting prosperity for every member." breadcrumb={[{label:'Wealth',href:'/wealth'}]}/>
       <section className="section">
         <div className="container">
           {[
@@ -1196,7 +1220,7 @@ function WellbeingCoaching() {
 function WellBeing() {
   return (
     <Layout>
-      <PageHero img={I.healing} label="Well-being Services" title="Heal. Restore." titleEm="Thrive." sub="Six integrative healing services offered through our 508(c)(1)(a) Spiritual Healing Ministry and Private Holistic Association." am={true} breadcrumb={[{label:'Well-being',href:'/wellbeing'}]}/>
+      <PageHero img={I.healing} video={VIDEO.wellbeingOverview} label="Well-being Services" title="Heal. Restore." titleEm="Thrive." sub="Six integrative healing services offered through our 508(c)(1)(a) Spiritual Healing Ministry and Private Holistic Association." am={true} breadcrumb={[{label:'Well-being',href:'/wellbeing'}]}/>
       <section className="section-xs section-ministry">
         <div className="container">
           <div className="pma-notice">
@@ -1240,7 +1264,7 @@ function WellBeing() {
 function Ministry() {
   return (
     <Layout>
-      <PageHero img={I.prayer} label="Our Ministry" title="508(c)(1)(a)" titleEm="Spiritual Healing Ministry." am={true} sub="A legally recognized, faith-governed Spiritual Healing Ministry and Private Holistic Association." breadcrumb={[{label:'Ministry',href:'/ministry'}]}/>
+      <PageHero img={I.prayer} video={VIDEO.ministryPrayer} label="Our Ministry" title="508(c)(1)(a)" titleEm="Spiritual Healing Ministry." am={true} sub="A legally recognized, faith-governed Spiritual Healing Ministry and Private Holistic Association." breadcrumb={[{label:'Ministry',href:'/ministry'}]}/>
       <section className="section">
         <div className="container">
           <div className="split split-3-2">
@@ -1282,7 +1306,7 @@ function Ministry() {
 function MinistryPHA() {
   return (
     <Layout>
-      <PageHero img={I.nature} label="Private Holistic Association" title="PHA Structure" titleEm="& Member Rights." am={true} sub="Understanding your rights, protections, and the legal framework governing all healing services." breadcrumb={[{label:'Ministry',href:'/ministry'},{label:'Private Holistic Association',href:'/ministry/pha'}]}/>
+      <PageHero img={I.nature} video={VIDEO.holisticCoaching} label="Private Holistic Association" title="PHA Structure" titleEm="& Member Rights." am={true} sub="Understanding your rights, protections, and the legal framework governing all healing services." breadcrumb={[{label:'Ministry',href:'/ministry'},{label:'Private Holistic Association',href:'/ministry/pha'}]}/>
       <section className="section">
         <div className="container" style={{maxWidth:900,margin:'0 auto'}}>
           {['A Private Holistic Association (PHA) is a membership organization that operates under private contract law rather than public commercial law. Members voluntarily join the association by signing a Covenant Agreement, which governs the terms of their access to healing services within the association.',
@@ -1303,7 +1327,7 @@ function MinistryPHA() {
 function Membership() {
   return (
     <Layout>
-      <PageHero img={I.members} label="Membership" title="Find Your Path" titleEm="to Transformation." sub="One membership gives you access to both wealth advisory and well-being resources." breadcrumb={[{label:'Membership',href:'/membership'}]}/>
+      <PageHero img={I.members} video={VIDEO.membershipJourney} label="Membership" title="Find Your Path" titleEm="to Transformation." sub="One membership gives you access to both wealth advisory and well-being resources." breadcrumb={[{label:'Membership',href:'/membership'}]}/>
       <section className="section">
         <div className="container">
           <div className="membership-deck">
@@ -1338,7 +1362,7 @@ function Membership() {
 function MemberBenefits() {
   return (
     <Layout>
-      <PageHero img={I.members} label="Member Benefits" title="Everything You" titleEm="Get Access To." sub="A complete breakdown of every benefit across all three membership tiers." breadcrumb={[{label:'Membership',href:'/membership'},{label:'All Benefits',href:'/membership/benefits'}]}/>
+      <PageHero img={I.members} video={VIDEO.founderWelcome} label="Member Benefits" title="Everything You" titleEm="Get Access To." sub="A complete breakdown of every benefit across all three membership tiers." breadcrumb={[{label:'Membership',href:'/membership'},{label:'All Benefits',href:'/membership/benefits'}]}/>
       <section className="section">
         <div className="container">
           <div className="trust-grid">
@@ -1368,7 +1392,7 @@ function MemberBenefits() {
 function MemberApply() {
   return (
     <Layout>
-      <PageHero img={I.about1} label="Apply Now" title="Your Journey" titleEm="Begins Here." sub="Complete this short form and our team will welcome you within 24 hours." breadcrumb={[{label:'Membership',href:'/membership'},{label:'Apply',href:'/membership/apply'}]}/>
+      <PageHero img={I.about1} video={VIDEO.membershipJourney} label="Apply Now" title="Your Journey" titleEm="Begins Here." sub="Complete this short form and our team will welcome you within 24 hours." breadcrumb={[{label:'Membership',href:'/membership'},{label:'Apply',href:'/membership/apply'}]}/>
       <section className="section section-dark">
         <div className="container">
           <div className="contact-wrap">
@@ -1416,7 +1440,7 @@ function MemberApply() {
 function Programs() {
   return (
     <Layout>
-      <PageHero img={I.summit} label="Programs & Events" title="Experiences That" titleEm="Change Everything." sub="Wealth programs, healing retreats, live events — combining financial empowerment with holistic transformation." breadcrumb={[{label:'Programs',href:'/programs'}]}/>
+      <PageHero img={I.summit} video={VIDEO.programsEvents} label="Programs & Events" title="Experiences That" titleEm="Change Everything." sub="Wealth programs, healing retreats, live events — combining financial empowerment with holistic transformation." breadcrumb={[{label:'Programs',href:'/programs'}]}/>
       <section className="section">
         <div className="container">
           {[
@@ -1466,7 +1490,7 @@ function ProgramDetail({ img, tag, am, title, titleEm, sub, body, parentLabel='P
 function Resources() {
   return (
     <Layout>
-      <PageHero img={I.educate} label="Resources" title="Knowledge Is" titleEm="the Foundation." sub="Articles, guides, and tools covering both wealth management and holistic well-being." breadcrumb={[{label:'Resources',href:'/resources'}]}/>
+      <PageHero img={I.educate} video={VIDEO.financialEducation} label="Resources" title="Knowledge Is" titleEm="the Foundation." sub="Articles, guides, and tools covering both wealth management and holistic well-being." breadcrumb={[{label:'Resources',href:'/resources'}]}/>
       <section className="section">
         <div className="container">
           <div className="article-grid">
@@ -1500,7 +1524,7 @@ function Resources() {
 function TrustCenter() {
   return (
     <Layout>
-      <PageHero img={I.trust} label="Trust Center" title="Governed with" titleEm="Full Transparency." sub="Every policy, charter, and governance record — open to all members." breadcrumb={[{label:'Trust Center',href:'/trust-center'}]}/>
+      <PageHero img={I.trust} video={VIDEO.assetProtection} label="Trust Center" title="Governed with" titleEm="Full Transparency." sub="Every policy, charter, and governance record — open to all members." breadcrumb={[{label:'Trust Center',href:'/trust-center'}]}/>
       <section className="section section-dark">
         <div className="container">
           <div className="trust-grid">
@@ -1528,7 +1552,7 @@ function Donate() {
   const [amt, setAmt] = useState('$50');
   return (
     <Layout>
-      <PageHero img={I.community} label="Stewardship" title="Invest in the" titleEm="Community." sub="Fund financial literacy scholarships, free healing events, and Hartford community outreach." breadcrumb={[{label:'Donate',href:'/donate'}]}/>
+      <PageHero img={I.community} video={VIDEO.donateCommunity} label="Stewardship" title="Invest in the" titleEm="Community." sub="Fund financial literacy scholarships, free healing events, and Hartford community outreach." breadcrumb={[{label:'Donate',href:'/donate'}]}/>
       <section className="section">
         <div className="container">
           <div className="contact-wrap" style={{gridTemplateColumns:'1fr 1.4fr'}}>
