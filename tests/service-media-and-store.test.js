@@ -30,7 +30,7 @@ describe('public service media and Leonard Store connection', () => {
 
   it('uses mobile-safe, accessible playback behavior', () => {
     expect(publicSite).toContain('playsInline');
-    expect(publicSite).toContain('Watch video');
+    expect(publicSite).toContain('Tap for sound');
     expect(publicSite).not.toContain('Service film');
     expect(publicSite).toContain('IntersectionObserver');
     expect(publicStyles).toContain('prefers-reduced-motion: reduce');

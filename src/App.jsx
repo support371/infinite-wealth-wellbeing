@@ -357,28 +357,32 @@ function HeroVideo() {
 
 function ServiceVideo({ video, poster, label, variant = 'card' }) {
   const videoRef = useRef(null);
-  const [playing, setPlaying] = useState(false);
-  const [duration, setDuration] = useState(null);
-  const toggle = (event) => {
+  const [sound, setSound] = useState(false);
+  useEffect(() => {
+    const el = videoRef.current; if (!el) return undefined;
+    el.muted = true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.35) el.play().catch(() => undefined);
+      else el.pause();
+    }, { threshold: [0, 0.35, 0.6] });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [video]);
+  const toggleSound = (event) => {
     event.preventDefault(); event.stopPropagation();
     const el = videoRef.current; if (!el) return;
-    if (el.paused) { el.muted = false; el.play().catch(()=>{ el.muted=true; el.play().catch(()=>undefined); }); }
-    else el.pause();
+    const next = !sound; setSound(next); el.muted = !next; el.controls = next;
+    if (el.paused) el.play().catch(() => undefined);
   };
-  const fmt = (d) => d ? `${Math.floor(d/60)}:${String(Math.round(d%60)).padStart(2,'0')}` : '';
   return (
-    <div className={`service-video service-video-${variant}${playing?' is-playing':''}`}>
-      <video ref={videoRef} src={video} poster={poster} playsInline preload="metadata"
-        controls={playing} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}
-        onLoadedMetadata={(e)=>setDuration(e.currentTarget.duration)}
+    <div className={`service-video service-video-${variant}${sound?' has-sound':''}`}>
+      <video ref={videoRef} src={video} poster={poster} autoPlay muted loop playsInline preload="auto"
         aria-label={`${label} video`} />
-      {!playing && (
-        <button type="button" className="service-video-play" onClick={toggle} aria-label={`Watch ${label} video`}>
-          <span className="service-video-play-icon" aria-hidden="true">▶</span>
-          <span>Watch video{duration?` · ${fmt(duration)}`:''}</span>
-        </button>
-      )}
-      <span className="service-video-badge">{label}</span>
+      <button type="button" className="service-video-sound" onClick={toggleSound}
+        aria-label={sound ? `Mute ${label} video` : `Play ${label} video with sound`}>
+        {sound ? 'Sound on' : 'Tap for sound'}
+      </button>
     </div>
   );
 }
@@ -413,10 +417,10 @@ function VideoShowcase() {
 }
 
 /* ─── REUSABLE PAGE HERO ─── */
-function PageHero({ img, label, title, titleEm, sub, am = false, breadcrumb = [] }) {
+function PageHero({ img, video, label, title, titleEm, sub, am = false, breadcrumb = [] }) {
   return (
     <div className="page-hero">
-      {img && <div className="page-hero-bg" style={{ backgroundImage: `url(${img})` }}/>}
+      {<video className="page-hero-video" src={video || '/media/redesign/hero-30s.mp4'} poster={img} autoPlay muted loop playsInline preload="auto" aria-hidden="true"/>}
       <div className="page-hero-overlay"/>
       <div className="container">
         {/* Breadcrumb */}
@@ -458,7 +462,7 @@ function PageHero({ img, label, title, titleEm, sub, am = false, breadcrumb = []
 function ServicePage({ img, video, label, breadcrumb, title, titleEm, sub, am, intro, features, relatedLinks, cta }) {
   return (
     <Layout>
-      <PageHero img={img} label={label} title={title} titleEm={titleEm} sub={sub} am={am} breadcrumb={breadcrumb}/>
+      <PageHero img={img} video={video} label={label} title={title} titleEm={titleEm} sub={sub} am={am} breadcrumb={breadcrumb}/>
       <section className="section">
         <div className="container">
           <div className="split split-3-2">
@@ -483,7 +487,7 @@ function ServicePage({ img, video, label, breadcrumb, title, titleEm, sub, am, i
             </div>
             <div className="service-detail-media">
               <ServiceVideo video={video} poster={img} label={`${title} ${titleEm || ''}`} variant="detail"/>
-              <p className="service-video-note">Watch the full service video — tap play for sound, pause, replay, or full screen.</p>
+              <p className="service-video-note">Playing automatically — tap “Tap for sound” for audio and controls.</p>
             </div>
           </div>
         </div>
@@ -1023,7 +1027,7 @@ function WealthCommunity() {
 function Wealth() {
   return (
     <Layout>
-      <PageHero img={I.wealth} label="Wealth Services" title="Build. Protect." titleEm="Grow." sub="Six comprehensive wealth service domains designed to create lasting prosperity for every member." breadcrumb={[{label:'Wealth',href:'/wealth'}]}/>
+      <PageHero img={I.wealth} video={VIDEO.wealthEmpowerment} label="Wealth Services" title="Build. Protect." titleEm="Grow." sub="Six comprehensive wealth service domains designed to create lasting prosperity for every member." breadcrumb={[{label:'Wealth',href:'/wealth'}]}/>
       <section className="section">
         <div className="container">
           {[
