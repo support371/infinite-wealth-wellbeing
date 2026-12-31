@@ -40,19 +40,19 @@ const I = {
   prog3:     'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=80',
 };
 
-const FILM = {
-  wealthEmpowerment: '/media/services/wealth-empowerment.mp4',
-  investmentStrategy: '/media/services/investment-strategy.mp4',
-  assetProtection: '/media/services/asset-protection.mp4',
-  financialEducation: '/media/services/financial-education.mp4',
-  businessWealth: '/media/services/business-wealth.mp4',
-  communityProsperity: '/media/services/community-prosperity.mp4',
-  spiritualHealing: '/media/services/spiritual-healing.mp4',
-  energyWellness: '/media/services/energy-wellness.mp4',
-  herbalMedicine: '/media/services/herbal-medicine.mp4',
-  soundTherapy: '/media/services/sound-therapy.mp4',
-  emotionalWellness: '/media/services/emotional-wellness.mp4',
-  holisticCoaching: '/media/services/holistic-coaching.mp4',
+const VIDEO = {
+  wealthEmpowerment: '/media/videos/wealth-empowerment.mp4',
+  investmentStrategy: '/media/videos/investment-strategy.mp4',
+  assetProtection: '/media/videos/asset-protection.mp4',
+  financialEducation: '/media/videos/financial-education.mp4',
+  businessWealth: '/media/videos/business-wealth.mp4',
+  communityProsperity: '/media/videos/community-prosperity.mp4',
+  spiritualHealing: '/media/videos/spiritual-healing.mp4',
+  energyWellness: '/media/videos/energy-wellness.mp4',
+  herbalMedicine: '/media/videos/herbal-medicine.mp4',
+  soundTherapy: '/media/videos/sound-therapy.mp4',
+  emotionalWellness: '/media/videos/emotional-wellness.mp4',
+  holisticCoaching: '/media/videos/holistic-coaching.mp4',
 };
 
 /* ═══════════════════════════════════════════════
@@ -340,7 +340,7 @@ function Layout({ children }) {
   return <><Navbar/><main>{children}</main><Footer/></>;
 }
 
-function HeroFilm() {
+function HeroVideo() {
   const videoRef = useRef(null);
   useEffect(() => {
     const video = videoRef.current;
@@ -355,37 +355,60 @@ function HeroFilm() {
   return <video ref={videoRef} src="/media/redesign/hero-30s.mp4" poster={I.hero1} autoPlay muted loop playsInline preload="auto" aria-label="Infinite Wealth and Well-being community introduction" />;
 }
 
-function ServiceFilm({ film, poster, label, variant = 'card', controls = false }) {
+function ServiceVideo({ video, poster, label, variant = 'card' }) {
   const videoRef = useRef(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) video.play().catch(() => undefined);
-      else video.pause();
-    }, { threshold: 0.24 });
-
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, []);
-
+  const [playing, setPlaying] = useState(false);
+  const [duration, setDuration] = useState(null);
+  const toggle = (event) => {
+    event.preventDefault(); event.stopPropagation();
+    const el = videoRef.current; if (!el) return;
+    if (el.paused) { el.muted = false; el.play().catch(()=>{ el.muted=true; el.play().catch(()=>undefined); }); }
+    else el.pause();
+  };
+  const fmt = (d) => d ? `${Math.floor(d/60)}:${String(Math.round(d%60)).padStart(2,'0')}` : '';
   return (
-    <div className={`service-film service-film-${variant}`}>
-      <video
-        ref={videoRef}
-        src={film}
-        poster={poster}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        controls={controls}
-        aria-label={`${label} visual service preview`}
-      />
-      <span className="service-film-badge"><span aria-hidden="true">▶</span> Service film</span>
+    <div className={`service-video service-video-${variant}${playing?' is-playing':''}`}>
+      <video ref={videoRef} src={video} poster={poster} playsInline preload="metadata"
+        controls={playing} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}
+        onLoadedMetadata={(e)=>setDuration(e.currentTarget.duration)}
+        aria-label={`${label} video`} />
+      {!playing && (
+        <button type="button" className="service-video-play" onClick={toggle} aria-label={`Watch ${label} video`}>
+          <span className="service-video-play-icon" aria-hidden="true">▶</span>
+          <span>Watch video{duration?` · ${fmt(duration)}`:''}</span>
+        </button>
+      )}
+      <span className="service-video-badge">{label}</span>
     </div>
+  );
+}
+
+function VideoShowcase() {
+  const items = [
+    {video:VIDEO.wealthEmpowerment, poster:I.wealth, label:'Wealth Empowerment', href:'/wealth/empowerment'},
+    {video:VIDEO.herbalMedicine, poster:I.herbal, label:'Herbal & Natural Medicine', href:'/wellbeing/herbal'},
+    {video:VIDEO.communityProsperity, poster:I.community, label:'Community Prosperity', href:'/wealth/community'},
+    {video:VIDEO.holisticCoaching, poster:I.coaching, label:'Holistic Coaching', href:'/wellbeing/coaching'},
+  ];
+  return (
+    <section className="section video-showcase">
+      <div className="container">
+        <div className="section-head centered">
+          <span className="label">Watch</span>
+          <div className="divider center"><div className="divider-line"/><div className="divider-dot"/><div className="divider-line"/></div>
+          <h2>See the Experience</h2>
+          <p>Real guidance, real people — watch how each service works before you begin.</p>
+        </div>
+        <div className="video-showcase-grid">
+          {items.map(v=>(
+            <div className="video-showcase-card" key={v.label}>
+              <ServiceVideo video={v.video} poster={v.poster} label={v.label} variant="showcase"/>
+              <Link to={v.href} className="video-showcase-link">{v.label} <ArrowRight size={14}/></Link>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -432,7 +455,7 @@ function PageHero({ img, label, title, titleEm, sub, am = false, breadcrumb = []
 }
 
 /* ─── REUSABLE SERVICE DETAIL PAGE ─── */
-function ServicePage({ img, film, label, breadcrumb, title, titleEm, sub, am, intro, features, relatedLinks, cta }) {
+function ServicePage({ img, video, label, breadcrumb, title, titleEm, sub, am, intro, features, relatedLinks, cta }) {
   return (
     <Layout>
       <PageHero img={img} label={label} title={title} titleEm={titleEm} sub={sub} am={am} breadcrumb={breadcrumb}/>
@@ -459,8 +482,8 @@ function ServicePage({ img, film, label, breadcrumb, title, titleEm, sub, am, in
               </div>
             </div>
             <div className="service-detail-media">
-              <ServiceFilm film={film} poster={img} label={`${title} ${titleEm || ''}`} variant="detail" controls/>
-              <p className="service-film-note">A visual introduction to this service. Use the controls to pause, replay, or view full screen.</p>
+              <ServiceVideo video={video} poster={img} label={`${title} ${titleEm || ''}`} variant="detail"/>
+              <p className="service-video-note">Watch the full service video — tap play for sound, pause, replay, or full screen.</p>
             </div>
           </div>
         </div>
@@ -500,7 +523,7 @@ function Home() {
     <Layout>
       {/* HERO */}
       <section className="hero">
-        <div className="hero-media"><HeroFilm/></div>
+        <div className="hero-media"><HeroVideo/></div>
         <div className="hero-overlay"/>
         <div className="hero-noise"/>
         <div className="hero-aside">
@@ -553,6 +576,8 @@ function Home() {
         </div>
       </section>
 
+      <VideoShowcase/>
+
       {/* FOUNDER */}
       <section className="section">
         <div className="container">
@@ -598,23 +623,23 @@ function Home() {
           </div>
           <div className="bento-grid">
             <Link to="/wealth/empowerment" className="bento-card col-span-7">
-              <ServiceFilm film={FILM.wealthEmpowerment} poster={I.wealth} label="Wealth Empowerment" variant="bento-short"/>
+              <ServiceVideo video={VIDEO.wealthEmpowerment} poster={I.wealth} label="Wealth Empowerment" variant="bento-short"/>
               <div className="bento-card-body"><div className="bento-card-icon"><TrendingUp/></div><h3>Wealth Empowerment</h3><p>Financial literacy, debt elimination, and generational wealth planning for every income level.</p><div className="bento-arrow">Explore <ChevronRight size={14}/></div></div>
             </Link>
             <Link to="/wealth/investment" className="bento-card col-span-5">
-              <ServiceFilm film={FILM.investmentStrategy} poster={I.invest} label="Investment Strategy" variant="bento-short"/>
+              <ServiceVideo video={VIDEO.investmentStrategy} poster={I.invest} label="Investment Strategy" variant="bento-short"/>
               <div className="bento-card-body"><div className="bento-card-icon"><BarChart2/></div><h3>Investment Strategy</h3><p>Portfolio construction and long-term investment planning tailored to your goals.</p><div className="bento-arrow">Explore <ChevronRight size={14}/></div></div>
             </Link>
             <Link to="/wealth/protection" className="bento-card col-span-4 dark">
-              <ServiceFilm film={FILM.assetProtection} poster={I.protect} label="Asset Protection" variant="bento"/>
+              <ServiceVideo video={VIDEO.assetProtection} poster={I.protect} label="Asset Protection" variant="bento"/>
               <div className="bento-card-body"><div className="bento-card-icon"><Shield/></div><h3>Asset Protection</h3><p>Legal structures and risk management to defend what you build.</p><div className="bento-arrow">Explore <ChevronRight size={14}/></div></div>
             </Link>
             <Link to="/wealth/education" className="bento-card col-span-4">
-              <ServiceFilm film={FILM.financialEducation} poster={I.educate} label="Financial Education" variant="bento"/>
+              <ServiceVideo video={VIDEO.financialEducation} poster={I.educate} label="Financial Education" variant="bento"/>
               <div className="bento-card-body"><div className="bento-card-icon"><BookOpen/></div><h3>Financial Education</h3><p>Workshops, seminars, and a growing library of wealth-building resources.</p><div className="bento-arrow">Explore <ChevronRight size={14}/></div></div>
             </Link>
             <Link to="/wealth/community" className="bento-card col-span-4 gold-card">
-              <ServiceFilm film={FILM.communityProsperity} poster={I.community} label="Community Prosperity" variant="bento"/>
+              <ServiceVideo video={VIDEO.communityProsperity} poster={I.community} label="Community Prosperity" variant="bento"/>
               <div className="bento-card-body"><div className="bento-card-icon"><Users/></div><h3>Community Prosperity</h3><p>Group wealth-building cohorts and peer networks that accelerate everyone's progress.</p><div className="bento-arrow">Explore <ChevronRight size={14}/></div></div>
             </Link>
           </div>
@@ -634,23 +659,23 @@ function Home() {
           </div>
           <div className="bento-grid">
             <Link to="/wellbeing/spiritual" className="bento-card col-span-7">
-              <ServiceFilm film={FILM.spiritualHealing} poster={I.prayer} label="Spiritual Healing and Prayer" variant="bento-short"/>
+              <ServiceVideo video={VIDEO.spiritualHealing} poster={I.prayer} label="Spiritual Healing and Prayer" variant="bento-short"/>
               <div className="bento-card-body"><div className="bento-card-icon am"><Feather/></div><h3>Spiritual Healing &amp; Prayer</h3><p>Intercessory prayer, prophetic encouragement, and spiritual restoration — the sacred cornerstone.</p><div className="bento-arrow" style={{color:'var(--am-500)'}}>Explore <ChevronRight size={14}/></div></div>
             </Link>
             <Link to="/wellbeing/herbal" className="bento-card col-span-5">
-              <ServiceFilm film={FILM.herbalMedicine} poster={I.herbal} label="Herbal and Natural Medicine" variant="bento-short"/>
+              <ServiceVideo video={VIDEO.herbalMedicine} poster={I.herbal} label="Herbal and Natural Medicine" variant="bento-short"/>
               <div className="bento-card-body"><div className="bento-card-icon sg"><Leaf/></div><h3>Herbal &amp; Natural Medicine</h3><p>Plant-based healing protocols and nutritional guidance rooted in integrative wisdom.</p><div className="bento-arrow" style={{color:'var(--sg-500)'}}>Explore <ChevronRight size={14}/></div></div>
             </Link>
             <Link to="/wellbeing/energy" className="bento-card col-span-4 am-card">
-              <ServiceFilm film={FILM.energyWellness} poster={I.energy} label="Energy and Body Wellness" variant="bento"/>
+              <ServiceVideo video={VIDEO.energyWellness} poster={I.energy} label="Energy and Body Wellness" variant="bento"/>
               <div className="bento-card-body"><div className="bento-card-icon"><Sun/></div><h3>Energy &amp; Body Wellness</h3><p>Somatic healing and body-based practices that release stored tension and restore balance.</p><div className="bento-arrow">Explore <ChevronRight size={14}/></div></div>
             </Link>
             <Link to="/wellbeing/sound" className="bento-card col-span-4">
-              <ServiceFilm film={FILM.soundTherapy} poster={I.sound} label="Sound and Vibration Therapy" variant="bento"/>
+              <ServiceVideo video={VIDEO.soundTherapy} poster={I.sound} label="Sound and Vibration Therapy" variant="bento"/>
               <div className="bento-card-body"><div className="bento-card-icon am"><Wind/></div><h3>Sound &amp; Vibration Therapy</h3><p>Frequency healing and sacred sound ceremonies that harmonize the nervous system.</p><div className="bento-arrow" style={{color:'var(--am-500)'}}>Explore <ChevronRight size={14}/></div></div>
             </Link>
             <Link to="/wellbeing/coaching" className="bento-card col-span-4">
-              <ServiceFilm film={FILM.holisticCoaching} poster={I.coaching} label="Holistic Coaching" variant="bento"/>
+              <ServiceVideo video={VIDEO.holisticCoaching} poster={I.coaching} label="Holistic Coaching" variant="bento"/>
               <div className="bento-card-body"><div className="bento-card-icon sg"><Activity/></div><h3>Holistic Coaching</h3><p>Whole-life coaching combining spiritual, emotional, and practical strategy.</p><div className="bento-arrow" style={{color:'var(--sg-500)'}}>Explore <ChevronRight size={14}/></div></div>
             </Link>
           </div>
@@ -869,7 +894,7 @@ const wealthRelated = [
 ];
 
 function WealthEmpowerment() {
-  return <ServicePage img={I.wealth} film={FILM.wealthEmpowerment} label="Wealth Services" am={false}
+  return <ServicePage img={I.wealth} video={VIDEO.wealthEmpowerment} label="Wealth Services" am={false}
     breadcrumb={[{label:'Wealth',href:'/wealth'},{label:'Wealth Empowerment',href:'/wealth/empowerment'}]}
     title="Wealth" titleEm="Empowerment."
     sub="Comprehensive financial literacy, debt elimination, and generational wealth planning — for every income level."
@@ -890,7 +915,7 @@ function WealthEmpowerment() {
 }
 
 function WealthInvestment() {
-  return <ServicePage img={I.invest} film={FILM.investmentStrategy} label="Wealth Services" am={false}
+  return <ServicePage img={I.invest} video={VIDEO.investmentStrategy} label="Wealth Services" am={false}
     breadcrumb={[{label:'Wealth',href:'/wealth'},{label:'Investment Strategy',href:'/wealth/investment'}]}
     title="Investment" titleEm="Strategy."
     sub="Portfolio construction, asset allocation, and long-term investment planning tailored to your goals and risk profile."
@@ -911,7 +936,7 @@ function WealthInvestment() {
 }
 
 function WealthProtection() {
-  return <ServicePage img={I.protect} film={FILM.assetProtection} label="Wealth Services" am={false}
+  return <ServicePage img={I.protect} video={VIDEO.assetProtection} label="Wealth Services" am={false}
     breadcrumb={[{label:'Wealth',href:'/wealth'},{label:'Asset Protection',href:'/wealth/protection'}]}
     title="Asset" titleEm="Protection."
     sub="Legal structures, risk management, and estate planning that defend everything you've worked to build."
@@ -932,7 +957,7 @@ function WealthProtection() {
 }
 
 function WealthEducation() {
-  return <ServicePage img={I.educate} film={FILM.financialEducation} label="Wealth Services" am={false}
+  return <ServicePage img={I.educate} video={VIDEO.financialEducation} label="Wealth Services" am={false}
     breadcrumb={[{label:'Wealth',href:'/wealth'},{label:'Financial Education',href:'/wealth/education'}]}
     title="Financial" titleEm="Education."
     sub="Structured workshops, live seminars, and a growing library of wealth-building resources for every knowledge level."
@@ -953,7 +978,7 @@ function WealthEducation() {
 }
 
 function WealthBusiness() {
-  return <ServicePage img={I.business} film={FILM.businessWealth} label="Wealth Services" am={false}
+  return <ServicePage img={I.business} video={VIDEO.businessWealth} label="Wealth Services" am={false}
     breadcrumb={[{label:'Wealth',href:'/wealth'},{label:'Business Wealth',href:'/wealth/business'}]}
     title="Business" titleEm="Wealth."
     sub="Entrepreneur-focused financial strategy — from startup cash flow to exit planning and everything in between."
@@ -974,7 +999,7 @@ function WealthBusiness() {
 }
 
 function WealthCommunity() {
-  return <ServicePage img={I.community} film={FILM.communityProsperity} label="Wealth Services" am={false}
+  return <ServicePage img={I.community} video={VIDEO.communityProsperity} label="Wealth Services" am={false}
     breadcrumb={[{label:'Wealth',href:'/wealth'},{label:'Community Prosperity',href:'/wealth/community'}]}
     title="Community" titleEm="Prosperity."
     sub="Group wealth-building cohorts, peer accountability, and community investment networks that lift everyone together."
@@ -1002,15 +1027,15 @@ function Wealth() {
       <section className="section">
         <div className="container">
           {[
-            {img:I.wealth,film:FILM.wealthEmpowerment,href:'/wealth/empowerment',tag:'Core Service',title:'Wealth Empowerment',desc:'Financial literacy, debt elimination, and generational wealth planning. The foundation every financial journey needs.'},
-            {img:I.invest,film:FILM.investmentStrategy,href:'/wealth/investment',tag:'Advisory',title:'Investment Strategy',desc:'Portfolio construction and long-term investment planning tailored to your goals and risk tolerance.'},
-            {img:I.protect,film:FILM.assetProtection,href:'/wealth/protection',tag:'Protection',title:'Asset Protection',desc:'Legal structures, estate planning, and risk management frameworks that defend everything you build.'},
-            {img:I.educate,film:FILM.financialEducation,href:'/wealth/education',tag:'Education',title:'Financial Education',desc:'Workshops, seminars, and a growing resource library for every financial knowledge level.'},
-            {img:I.business,film:FILM.businessWealth,href:'/wealth/business',tag:'Entrepreneurs',title:'Business Wealth',desc:'Entrepreneur-focused strategy from startup cash flow to exit planning and everything between.'},
-            {img:I.community,film:FILM.communityProsperity,href:'/wealth/community',tag:'Community',title:'Community Prosperity',desc:'Group wealth-building cohorts and peer networks that accelerate everyone\'s financial progress.'},
+            {img:I.wealth,video:VIDEO.wealthEmpowerment,href:'/wealth/empowerment',tag:'Core Service',title:'Wealth Empowerment',desc:'Financial literacy, debt elimination, and generational wealth planning. The foundation every financial journey needs.'},
+            {img:I.invest,video:VIDEO.investmentStrategy,href:'/wealth/investment',tag:'Advisory',title:'Investment Strategy',desc:'Portfolio construction and long-term investment planning tailored to your goals and risk tolerance.'},
+            {img:I.protect,video:VIDEO.assetProtection,href:'/wealth/protection',tag:'Protection',title:'Asset Protection',desc:'Legal structures, estate planning, and risk management frameworks that defend everything you build.'},
+            {img:I.educate,video:VIDEO.financialEducation,href:'/wealth/education',tag:'Education',title:'Financial Education',desc:'Workshops, seminars, and a growing resource library for every financial knowledge level.'},
+            {img:I.business,video:VIDEO.businessWealth,href:'/wealth/business',tag:'Entrepreneurs',title:'Business Wealth',desc:'Entrepreneur-focused strategy from startup cash flow to exit planning and everything between.'},
+            {img:I.community,video:VIDEO.communityProsperity,href:'/wealth/community',tag:'Community',title:'Community Prosperity',desc:'Group wealth-building cohorts and peer networks that accelerate everyone\'s financial progress.'},
           ].map(p=>(
             <Link to={p.href} className="program-row" key={p.title}>
-              <ServiceFilm film={p.film} poster={p.img} label={p.title} variant="row"/>
+              <ServiceVideo video={p.video} poster={p.img} label={p.title} variant="row"/>
               <div className="program-row-body">
                 <span className="program-type">{p.tag}</span>
                 <h3>{p.title}</h3>
@@ -1038,7 +1063,7 @@ const wbRelated = [
 ];
 
 function WellbeingSpiritual() {
-  return <ServicePage img={I.prayer} film={FILM.spiritualHealing} label="Well-being & Ministry" am={true}
+  return <ServicePage img={I.prayer} video={VIDEO.spiritualHealing} label="Well-being & Ministry" am={true}
     breadcrumb={[{label:'Well-being',href:'/wellbeing'},{label:'Spiritual Healing',href:'/wellbeing/spiritual'}]}
     title="Spiritual Healing" titleEm="& Prayer."
     sub="Faith-rooted, covenant-protected healing — intercessory prayer, prophetic encouragement, and spiritual restoration."
@@ -1059,7 +1084,7 @@ function WellbeingSpiritual() {
 }
 
 function WellbeingEnergy() {
-  return <ServicePage img={I.energy} film={FILM.energyWellness} label="Well-being & Ministry" am={true}
+  return <ServicePage img={I.energy} video={VIDEO.energyWellness} label="Well-being & Ministry" am={true}
     breadcrumb={[{label:'Well-being',href:'/wellbeing'},{label:'Energy & Body Wellness',href:'/wellbeing/energy'}]}
     title="Energy &amp; Body" titleEm="Wellness."
     sub="Somatic healing, Reiki, breathwork, and body-based practices that release stored trauma and restore natural balance."
@@ -1080,7 +1105,7 @@ function WellbeingEnergy() {
 }
 
 function WellbeingHerbal() {
-  return <ServicePage img={I.herbal} film={FILM.herbalMedicine} label="Well-being & Ministry" am={false}
+  return <ServicePage img={I.herbal} video={VIDEO.herbalMedicine} label="Well-being & Ministry" am={false}
     breadcrumb={[{label:'Well-being',href:'/wellbeing'},{label:'Herbal Medicine',href:'/wellbeing/herbal'}]}
     title="Herbal &amp; Natural" titleEm="Medicine."
     sub="Plant-based healing protocols, nutritional guidance, and traditional natural remedies rooted in integrative medicine."
@@ -1101,7 +1126,7 @@ function WellbeingHerbal() {
 }
 
 function WellbeingSound() {
-  return <ServicePage img={I.sound} film={FILM.soundTherapy} label="Well-being & Ministry" am={true}
+  return <ServicePage img={I.sound} video={VIDEO.soundTherapy} label="Well-being & Ministry" am={true}
     breadcrumb={[{label:'Well-being',href:'/wellbeing'},{label:'Sound Therapy',href:'/wellbeing/sound'}]}
     title="Sound &amp; Vibration" titleEm="Therapy."
     sub="Frequency healing, sacred sound ceremonies, and vibrational tools that harmonize the nervous system and open channels of deep rest."
@@ -1122,7 +1147,7 @@ function WellbeingSound() {
 }
 
 function WellbeingMental() {
-  return <ServicePage img={I.mental} film={FILM.emotionalWellness} label="Well-being & Ministry" am={true}
+  return <ServicePage img={I.mental} video={VIDEO.emotionalWellness} label="Well-being & Ministry" am={true}
     breadcrumb={[{label:'Well-being',href:'/wellbeing'},{label:'Emotional & Mental Health',href:'/wellbeing/mental'}]}
     title="Emotional &amp; Mental" titleEm="Health."
     sub="Trauma-informed, faith-integrated emotional wellness — safe, sacred support for healing grief, anxiety, and emotional wounds."
@@ -1143,7 +1168,7 @@ function WellbeingMental() {
 }
 
 function WellbeingCoaching() {
-  return <ServicePage img={I.coaching} film={FILM.holisticCoaching} label="Well-being & Ministry" am={false}
+  return <ServicePage img={I.coaching} video={VIDEO.holisticCoaching} label="Well-being & Ministry" am={false}
     breadcrumb={[{label:'Well-being',href:'/wellbeing'},{label:'Holistic Coaching',href:'/wellbeing/coaching'}]}
     title="Holistic" titleEm="Coaching."
     sub="Whole-life guidance combining spiritual formation, emotional wellness, physical health, and practical life strategy."
@@ -1182,15 +1207,15 @@ function WellBeing() {
       <section className="section">
         <div className="container">
           {[
-            {img:I.prayer,film:FILM.spiritualHealing,href:'/wellbeing/spiritual',tag:'Ministry Core',title:'Spiritual Healing & Prayer',desc:'Intercessory prayer, prophetic encouragement, and spiritual restoration — the sacred cornerstone.',am:true},
-            {img:I.energy,film:FILM.energyWellness,href:'/wellbeing/energy',tag:'Energy & Body',title:'Energy & Body Wellness',desc:'Reiki, breathwork, and somatic healing that releases stored tension and restores natural balance.',am:true},
-            {img:I.herbal,film:FILM.herbalMedicine,href:'/wellbeing/herbal',tag:'Natural Medicine',title:'Herbal & Natural Medicine',desc:'Plant-based protocols and nutritional guidance rooted in integrative medicine wisdom.',am:false},
-            {img:I.sound,film:FILM.soundTherapy,href:'/wellbeing/sound',tag:'Vibrational',title:'Sound & Vibration Therapy',desc:'Sacred sound ceremonies and frequency healing that harmonize the nervous system.',am:true},
-            {img:I.mental,film:FILM.emotionalWellness,href:'/wellbeing/mental',tag:'Emotional Health',title:'Emotional & Mental Health',desc:'Trauma-informed, faith-integrated emotional wellness for grief, anxiety, and healing.',am:true},
-            {img:I.coaching,film:FILM.holisticCoaching,href:'/wellbeing/coaching',tag:'Coaching',title:'Holistic Coaching',desc:'Whole-life guidance — spiritual, emotional, physical, and practical strategy unified.',am:false},
+            {img:I.prayer,video:VIDEO.spiritualHealing,href:'/wellbeing/spiritual',tag:'Ministry Core',title:'Spiritual Healing & Prayer',desc:'Intercessory prayer, prophetic encouragement, and spiritual restoration — the sacred cornerstone.',am:true},
+            {img:I.energy,video:VIDEO.energyWellness,href:'/wellbeing/energy',tag:'Energy & Body',title:'Energy & Body Wellness',desc:'Reiki, breathwork, and somatic healing that releases stored tension and restores natural balance.',am:true},
+            {img:I.herbal,video:VIDEO.herbalMedicine,href:'/wellbeing/herbal',tag:'Natural Medicine',title:'Herbal & Natural Medicine',desc:'Plant-based protocols and nutritional guidance rooted in integrative medicine wisdom.',am:false},
+            {img:I.sound,video:VIDEO.soundTherapy,href:'/wellbeing/sound',tag:'Vibrational',title:'Sound & Vibration Therapy',desc:'Sacred sound ceremonies and frequency healing that harmonize the nervous system.',am:true},
+            {img:I.mental,video:VIDEO.emotionalWellness,href:'/wellbeing/mental',tag:'Emotional Health',title:'Emotional & Mental Health',desc:'Trauma-informed, faith-integrated emotional wellness for grief, anxiety, and healing.',am:true},
+            {img:I.coaching,video:VIDEO.holisticCoaching,href:'/wellbeing/coaching',tag:'Coaching',title:'Holistic Coaching',desc:'Whole-life guidance — spiritual, emotional, physical, and practical strategy unified.',am:false},
           ].map(p=>(
             <Link to={p.href} className="program-row" key={p.title}>
-              <ServiceFilm film={p.film} poster={p.img} label={p.title} variant="row"/>
+              <ServiceVideo video={p.video} poster={p.img} label={p.title} variant="row"/>
               <div className="program-row-body">
                 <span className={`program-type${p.am?' am':''}`}>{p.tag}</span>
                 <h3>{p.title}</h3><p>{p.desc}</p>

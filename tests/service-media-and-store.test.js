@@ -5,7 +5,7 @@ const publicSite = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf
 const storePage = readFileSync(new URL('../src/StorePage.jsx', import.meta.url), 'utf8');
 const publicStyles = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
 
-const serviceFilms = [
+const serviceVideos = [
   'wealth-empowerment',
   'investment-strategy',
   'asset-protection',
@@ -21,16 +21,17 @@ const serviceFilms = [
 ];
 
 describe('public service media and Leonard Store connection', () => {
-  it('ships a local film for every wealth and wellbeing service', () => {
-    for (const slug of serviceFilms) {
-      expect(existsSync(new URL(`../public/media/services/${slug}.mp4`, import.meta.url))).toBe(true);
-      expect(publicSite).toContain(`/media/services/${slug}.mp4`);
+  it('ships a proper local video for every wealth and wellbeing service', () => {
+    for (const slug of serviceVideos) {
+      expect(existsSync(new URL(`../media-src/videos/${slug}.mp4.b64`, import.meta.url))).toBe(true);
+      expect(publicSite).toContain(`/media/videos/${slug}.mp4`);
     }
   });
 
   it('uses mobile-safe, accessible playback behavior', () => {
     expect(publicSite).toContain('playsInline');
-    expect(publicSite).toContain('muted');
+    expect(publicSite).toContain('Watch video');
+    expect(publicSite).not.toContain('Service film');
     expect(publicSite).toContain('IntersectionObserver');
     expect(publicStyles).toContain('prefers-reduced-motion: reduce');
   });

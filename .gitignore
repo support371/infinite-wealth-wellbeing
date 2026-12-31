@@ -10,3 +10,4 @@ coverage/
 supabase/.temp/
 # Generated from media-src/redesign/*.b64 at build time
 public/media/redesign/
+public/media/videos/
