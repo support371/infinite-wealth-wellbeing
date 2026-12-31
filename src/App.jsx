@@ -1807,7 +1807,7 @@ function DivisionCard({ d }) {
 function BusinessDivision() {
   return (
     <Layout>
-      <PageHero img={I.community} video="/media/videos/division-membership.mp4" label="Business Division"
+      <PageHero img={I.community} video="/media/videos/division-hub.mp4" label="Business Division"
         title="One Division," titleEm="Every Route to Grow."
         sub="The new business department of Infinite Wealth & Well-Being — courses, membership, store, directory, retreats, corporate wellness, subscriptions and affiliate partners, under one roof."
         breadcrumb={[{label:'Business Division',href:'/business'}]}/>
@@ -1820,7 +1820,7 @@ function BusinessDivision() {
             <p>Health, wealth and well-being should not depend on waiting for the next session. Each department below is a complete route of its own — watch, explore, and begin where you are.</p>
           </div>
           <div className="division-grid">
-            {DIVISION.filter(d=>d.slug!=='membership').map(d=><DivisionCard key={d.slug} d={d}/>)}
+            {DIVISION.map(d=><DivisionCard key={d.slug} d={d}/>)}
           </div>
           <div className="division-cta">
             <h3>Start with Membership — Every Department Opens</h3>
@@ -1837,7 +1837,7 @@ function BusinessDivision() {
 }
 
 function DivisionDetail({ d }) {
-  const others = DIVISION.filter(x=>x.slug!==d.slug).slice(0,3);
+  const idx=DIVISION.findIndex(x=>x.slug===d.slug); const others=[1,2,3].map(i=>DIVISION[(idx+i)%DIVISION.length]);
   return (
     <Layout>
       <PageHero img={d.poster} video={d.video} label={`Business Division · ${d.label}`}
