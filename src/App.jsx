@@ -162,6 +162,21 @@ const NAV = [
       { icon: <Globe size={15}/>,     label: 'All Resources',       desc: 'Complete resource library',        href: '/resources' },
     ],
   },
+  {
+    label: 'Business',
+    href: '/business',
+    children: [
+      { icon: <BookOpen size={15}/>,  label: 'Courses & Masterclasses', desc: 'Learn at your own pace',            href: '/business/courses' },
+      { icon: <Users size={15}/>,     label: 'Membership Community',    desc: 'Monthly sessions & circles',        href: '/business/membership' },
+      { icon: <Gift size={15}/>,      label: 'Wellness Store',          desc: 'Herbal & natural products',         href: '/business/store' },
+      { icon: <UserCheck size={15}/>, label: 'Practitioner Directory',  desc: 'Find your practitioner',            href: '/business/directory' },
+      { icon: <Sun size={15}/>,       label: 'Retreats & Events',       desc: 'Gather, heal, renew',               href: '/business/retreats' },
+      { icon: <Briefcase size={15}/>, label: 'Corporate Wellness',      desc: 'Wellness for your team',            href: '/business/corporate' },
+      { icon: <Zap size={15}/>,       label: 'Content Subscriptions',   desc: 'Daily guidance delivered',          href: '/business/subscriptions' },
+      { icon: <Globe size={15}/>,     label: 'Affiliate Partners',      desc: 'Grow with us',                      href: '/business/affiliates' },
+    ],
+    cols: 3,
+  },
   { label: 'Store', href: '/store' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -605,6 +620,7 @@ function Home() {
       </section>
 
       <VideoShowcase/>
+      <DivisionHomeStrip/>
 
       {/* FOUNDER */}
       <section className="section">
@@ -1666,6 +1682,226 @@ if (typeof document !== 'undefined') {
   document.head.appendChild(s);
 }
 
+
+/* ═══════════════════════════════════════════════
+   BUSINESS DIVISION — new department, full route
+   Courses · Membership · Store · Directory ·
+   Retreats · Corporate Wellness · Subscriptions · Affiliates
+   Every card/page has its own tailored autoplay video;
+   no video repeats on a page. Checkout routes through
+   existing application/store/contact flows; secure
+   Stripe/Payhip checkout opens after approval.
+═══════════════════════════════════════════════ */
+const DIVISION = [
+  { slug:'courses', video:'/media/videos/division-courses.mp4', poster:I.educate, icon:<BookOpen size={19}/>,
+    label:'Courses & Masterclasses', title:'Learn the Whole', titleEm:'Life System.',
+    sub:'Digital courses and live masterclasses in wealth, holistic health and well-being — learn at your pace, from anywhere.',
+    card:'Structured digital courses and masterclasses you can start any time — no waiting for a session to begin learning and growing.',
+    intro:['The Courses & Masterclasses department turns Leonard\u2019s practitioner knowledge into structured learning you can follow at your own pace: wealth foundations, holistic health, herbal living, emotional wholeness and spiritual formation.','Each course combines video lessons, practical worksheets and live question sessions, so learning becomes a rhythm in your week — not a one-time event. Members receive course access as part of their journey; guests can enroll course by course.'],
+    features:[
+      {icon:<BookOpen size={18}/>,title:'Self-Paced Video Courses',desc:'Complete lesson libraries you can watch any time, on any device, and revisit whenever you need them.'},
+      {icon:<Users size={18}/>,title:'Live Masterclasses',desc:'Scheduled teaching sessions with Leonard and guest practitioners, with time for your questions.'},
+      {icon:<FileText size={18}/>,title:'Worksheets & Plans',desc:'Practical tools that turn every lesson into a written plan for your money, health and home.'},
+      {icon:<Award size={18}/>,title:'Completion Recognition',desc:'Finish a track and receive recognition inside the community, with a clear next step recommended.'},
+    ],
+    cta:{label:'Enroll Through Membership',href:'/membership/apply'} },
+  { slug:'membership', video:'/media/videos/division-membership.mp4', poster:I.members, icon:<Users size={19}/>,
+    label:'Membership Community', title:'Belong to the', titleEm:'Community.',
+    sub:'A living membership community with monthly sessions, circles and practitioner access — growth that continues between appointments.',
+    card:'Monthly sessions, community circles and ongoing practitioner access — your growth continues every week, not only at appointments.',
+    intro:['Membership is the heartbeat of Infinite Wealth & Well-Being: a covenant community where wealth guidance, holistic healing and spiritual formation happen together, month after month.','Members join live sessions, community circles and seasonal programs, and receive priority access to courses, retreats and practitioner bookings across every department of the division.'],
+    features:[
+      {icon:<Clock size={18}/>,title:'Monthly Live Sessions',desc:'Teaching, healing and wealth sessions every month, led by Leonard and the practitioner team.'},
+      {icon:<Heart size={18}/>,title:'Community Circles',desc:'Small-group circles for accountability, prayer, encouragement and shared progress.'},
+      {icon:<Star size={18}/>,title:'Priority Access',desc:'First places for retreats, masterclasses and practitioner bookings before they open publicly.'},
+      {icon:<Shield size={18}/>,title:'Covenant Standards',desc:'A protected, respectful community governed by clear standards and member rights.'},
+    ],
+    cta:{label:'Apply for Membership',href:'/membership/apply'} },
+  { slug:'store', video:'/media/videos/division-store.mp4', poster:I.herbal, icon:<Gift size={19}/>,
+    label:'Wellness Store', title:'Herbal & Wellness', titleEm:'Products.',
+    sub:'Herbal, natural and wellness products selected by our practitioners — the tools of the practice, delivered to your home.',
+    card:'Herbal and natural wellness products chosen by our practitioners to support your protocol at home, between sessions.',
+    intro:['The Wellness Store carries the herbal and natural products our practitioners actually use: teas, tinctures, body care and home wellness essentials, selected for quality and purpose.','Browse by outcome, read the guidance that accompanies each product, and continue to secure checkout. Members receive store benefits as part of their tier.'],
+    features:[
+      {icon:<Leaf size={18}/>,title:'Practitioner-Selected',desc:'Every product is chosen by the healing team — nothing is listed that we would not use ourselves.'},
+      {icon:<BookOpen size={18}/>,title:'Guidance With Every Order',desc:'Clear usage guidance accompanies each product so you can follow your protocol with confidence.'},
+      {icon:<Shield size={18}/>,title:'Secure Checkout',desc:'Orders complete through our secure store checkout with confirmation and delivery tracking.'},
+      {icon:<Gift size={18}/>,title:'Member Benefits',desc:'Members enjoy store privileges and early access to seasonal and limited preparations.'},
+    ],
+    cta:{label:'Visit the Store',href:'/store'} },
+  { slug:'directory', video:'/media/videos/division-directory.mp4', poster:I.community, icon:<UserCheck size={19}/>,
+    label:'Practitioner Directory', title:'Find Your', titleEm:'Practitioner.',
+    sub:'A trusted directory of vetted holistic practitioners — find the right specialist for your wealth, health and wholeness journey.',
+    card:'Vetted holistic practitioners across wealth, healing and coaching — find the right specialist and book with confidence.',
+    intro:['The Practitioner Directory connects members and guests with vetted specialists across every dimension of the platform: wealth advisors, herbalists, energy and sound practitioners, coaches and ministry caregivers.','Every listed practitioner is reviewed against our standards before appearing in the directory, so a referral inside Infinite Wealth & Well-Being always carries our trust.'],
+    features:[
+      {icon:<UserCheck size={18}/>,title:'Vetted Practitioners',desc:'Each practitioner is reviewed for training, character and alignment with our covenant standards.'},
+      {icon:<Layers size={18}/>,title:'Every Dimension Covered',desc:'Wealth, herbal, energy, sound, emotional health, coaching and ministry care in one directory.'},
+      {icon:<Clock size={18}/>,title:'Simple Booking Path',desc:'Choose your practitioner and request your session through one clear, guided route.'},
+      {icon:<Users size={18}/>,title:'Practitioners Can Apply',desc:'Qualified practitioners may apply to join the directory and serve the community.'},
+    ],
+    cta:{label:'Request a Practitioner',href:'/contact'} },
+  { slug:'retreats', video:'/media/videos/division-retreats.mp4', poster:I.retreat, icon:<Sun size={19}/>,
+    label:'Retreats & Events', title:'Gather, Heal,', titleEm:'Renew.',
+    sub:'Retreats, summits and live events where the community gathers in person — deep healing, wealth strategy and renewal.',
+    card:'In-person retreats and flagship events for deep healing, wealth strategy and community renewal — places are limited.',
+    intro:['Retreats & Events is where the digital community becomes a gathered one: healing retreats in nature, the annual summit, and seasonal workshops that bring wealth and well-being together in one room.','Places are intentionally limited so every participant is known, guided and cared for. Members receive priority booking for every gathering.'],
+    features:[
+      {icon:<Feather size={18}/>,title:'Healing Retreats',desc:'Multi-day immersive retreats of prayer ministry, integrative healing and nature immersion.'},
+      {icon:<Star size={18}/>,title:'Annual Summit',desc:'Our flagship gathering — wealth strategy, holistic healing and community celebration together.'},
+      {icon:<Users size={18}/>,title:'Workshops & Circles',desc:'Seasonal in-person workshops and circles across the year, in Hartford and beyond.'},
+      {icon:<CheckCircle size={18}/>,title:'Member Priority',desc:'Members book first; remaining places then open to guests and the wider community.'},
+    ],
+    cta:{label:'See Programs & Events',href:'/programs'} },
+  { slug:'corporate', video:'/media/videos/division-corporate.mp4', poster:I.business, icon:<Briefcase size={19}/>,
+    label:'Corporate Wellness', title:'Wellness for', titleEm:'Your Team.',
+    sub:'Holistic wellness and financial well-being packages for companies, churches and organizations that care for their people.',
+    card:'Wellness and financial well-being packages for companies and organizations — healthier, steadier, more focused teams.',
+    intro:['Corporate Wellness brings the Infinite Wealth & Well-Being method into workplaces, churches and organizations: guided breathing and movement, stress recovery, financial well-being education and practitioner-led team sessions.','Packages are tailored to your team size and rhythm — from a single wellness day to an ongoing monthly program that supports retention, morale and focus.'],
+    features:[
+      {icon:<Activity size={18}/>,title:'Team Wellness Sessions',desc:'Guided breathing, movement and stress-recovery sessions delivered on-site or virtually.'},
+      {icon:<DollarSign size={18}/>,title:'Financial Well-being',desc:'Practical money education that reduces financial stress across your whole team.'},
+      {icon:<Layers size={18}/>,title:'Tailored Packages',desc:'Single days, monthly programs or annual partnerships — shaped around your organization.'},
+      {icon:<BarChart2 size={18}/>,title:'Clear Reporting',desc:'Participation and feedback summaries so leadership can see the value delivered.'},
+    ],
+    cta:{label:'Request a Corporate Package',href:'/contact'} },
+  { slug:'subscriptions', video:'/media/videos/division-subscriptions.mp4', poster:I.healing, icon:<Zap size={19}/>,
+    label:'Content Subscriptions', title:'Daily Guidance,', titleEm:'Delivered.',
+    sub:'Subscription content that keeps wealth and well-being in front of you every day — teachings, practices and encouragement.',
+    card:'Ongoing subscription teachings and daily practices that keep your wealth and well-being rhythm alive between sessions.',
+    intro:['Content Subscriptions deliver the practice to your daily life: short teachings, guided practices, wealth principles and encouragement, published on a steady rhythm for subscribers.','Choose the stream that fits your season — wealth, well-being, or the integrated whole-life path — and let consistent small guidance compound into lasting change.'],
+    features:[
+      {icon:<Zap size={18}/>,title:'Steady Publishing Rhythm',desc:'New teachings and practices arrive on schedule, so your growth never waits for an appointment.'},
+      {icon:<Heart size={18}/>,title:'Wealth & Well-being Streams',desc:'Follow one dimension or the integrated path — both are guided by the same whole-life method.'},
+      {icon:<BookOpen size={18}/>,title:'Library Access',desc:'Subscribers can revisit the full archive of past teachings and practices at any time.'},
+      {icon:<CheckCircle size={18}/>,title:'Simple to Start or Pause',desc:'Begin through membership, and manage your subscription with clear, honest terms.'},
+    ],
+    cta:{label:'Start Through Membership',href:'/membership/apply'} },
+  { slug:'affiliates', video:'/media/videos/division-affiliates.mp4', poster:I.wealth, icon:<Globe size={19}/>,
+    label:'Affiliate Partners', title:'Grow With', titleEm:'Us.',
+    sub:'Partner with Infinite Wealth & Well-Being — share trusted wellness products and programs, and earn with integrity.',
+    card:'Share trusted products and programs with your audience and earn through a partnership built on integrity and care.',
+    intro:['The Affiliate Partners department welcomes creators, practitioners, churches and community leaders who want to share Infinite Wealth & Well-Being products, courses and membership with their audiences.','Partners receive tracked links, ready-made media and clear reporting. We only partner where the fit is genuine — every recommendation must be one you can stand behind.'],
+    features:[
+      {icon:<Globe size={18}/>,title:'Tracked Partner Links',desc:'Your own tracked links for products, courses and membership, with transparent attribution.'},
+      {icon:<FileText size={18}/>,title:'Ready-Made Media',desc:'Approved videos, images and copy you can share immediately, in our brand standard.'},
+      {icon:<BarChart2 size={18}/>,title:'Clear Reporting',desc:'See your referrals and earnings clearly, with dependable payout terms agreed up front.'},
+      {icon:<Shield size={18}/>,title:'Integrity Standards',desc:'Honest promotion only — no exaggerated claims, ever. Our name and yours stay protected.'},
+    ],
+    cta:{label:'Apply to Partner',href:'/contact'} },
+];
+
+function DivisionCard({ d }) {
+  return (
+    <div className="video-showcase-card division-card">
+      <ServiceVideo video={d.video} poster={d.poster} label={d.label} variant="showcase"/>
+      <div className="division-card-body">
+        <h3>{d.label}</h3>
+        <p>{d.card}</p>
+        <Link to={`/business/${d.slug}`} className="video-showcase-link">Explore {d.label} <ArrowRight size={14}/></Link>
+      </div>
+    </div>
+  );
+}
+
+function BusinessDivision() {
+  return (
+    <Layout>
+      <PageHero img={I.community} video="/media/videos/division-membership.mp4" label="Business Division"
+        title="One Division," titleEm="Every Route to Grow."
+        sub="The new business department of Infinite Wealth & Well-Being — courses, membership, store, directory, retreats, corporate wellness, subscriptions and affiliate partners, under one roof."
+        breadcrumb={[{label:'Business Division',href:'/business'}]}/>
+      <section className="section">
+        <div className="container">
+          <div className="section-head centered">
+            <span className="label">The Division</span>
+            <div className="divider center"><div className="divider-line"/><div className="divider-dot"/><div className="divider-line"/></div>
+            <h2>Eight Departments, One Mission</h2>
+            <p>Health, wealth and well-being should not depend on waiting for the next session. Each department below is a complete route of its own — watch, explore, and begin where you are.</p>
+          </div>
+          <div className="division-grid">
+            {DIVISION.filter(d=>d.slug!=='membership').map(d=><DivisionCard key={d.slug} d={d}/>)}
+          </div>
+          <div className="division-cta">
+            <h3>Start with Membership — Every Department Opens</h3>
+            <p>Membership connects you to courses, community, store benefits, practitioner access, retreat priority and subscription content in one journey. Secure checkout through our existing payment routes opens once your application is approved.</p>
+            <div style={{display:'flex',gap:12,flexWrap:'wrap',justifyContent:'center'}}>
+              <Link to="/membership/apply" className="btn btn-gold btn-lg">Apply for Membership <ArrowRight size={16}/></Link>
+              <Link to="/business/membership" className="btn btn-outline-gold btn-lg">How Membership Works</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
+
+function DivisionDetail({ d }) {
+  const others = DIVISION.filter(x=>x.slug!==d.slug).slice(0,3);
+  return (
+    <Layout>
+      <PageHero img={d.poster} video={d.video} label={`Business Division · ${d.label}`}
+        title={d.title} titleEm={d.titleEm} sub={d.sub}
+        breadcrumb={[{label:'Business Division',href:'/business'},{label:d.label,href:`/business/${d.slug}`}]}/>
+      <section className="section">
+        <div className="container">
+          <div className="content-block" style={{maxWidth:820,margin:'0 auto'}}>
+            {d.intro.map((para,i)=><p key={i} style={{marginBottom:16}}>{para}</p>)}
+            <div className="feature-list" style={{marginTop:24}}>
+              {d.features.map(f=>(
+                <div className="feature-item" key={f.title}>
+                  <div className="feature-icon">{f.icon}</div>
+                  <div className="feature-text"><h4>{f.title}</h4><p>{f.desc}</p></div>
+                </div>
+              ))}
+            </div>
+            <div style={{marginTop:36,display:'flex',gap:12,flexWrap:'wrap'}}>
+              <Link to={d.cta.href} className="btn btn-gold btn-lg">{d.cta.label} <ArrowRight size={16}/></Link>
+              <Link to="/business" className="btn btn-outline-gold btn-lg">All Departments</Link>
+            </div>
+            <p className="service-video-note" style={{marginTop:18}}>Secure checkout through our existing Stripe/Payhip payment routes opens after your application or request is approved — no payment is taken on this page.</p>
+          </div>
+        </div>
+      </section>
+      <section className="section-sm section-ivory">
+        <div className="container">
+          <h3 style={{marginBottom:28}}>More From the Division</h3>
+          <div className="division-grid division-grid-3">
+            {others.map(o=><DivisionCard key={o.slug} d={o}/>)}
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
+
+function DivisionHomeStrip() {
+  const picks = DIVISION.filter(d=>['courses','store','retreats','corporate'].includes(d.slug));
+  return (
+    <section className="section video-showcase">
+      <div className="container">
+        <div className="section-head centered">
+          <span className="label">New Business Division</span>
+          <div className="divider center"><div className="divider-line"/><div className="divider-dot"/><div className="divider-line"/></div>
+          <h2>More Ways to Grow — Every Day</h2>
+          <p>Courses, store, retreats, corporate wellness and more — a full division built so your progress never waits for the next session.</p>
+        </div>
+        <div className="video-showcase-grid">
+          {picks.map(d=>(
+            <div className="video-showcase-card" key={d.slug}>
+              <ServiceVideo video={d.video} poster={d.poster} label={d.label} variant="showcase"/>
+              <Link to={`/business/${d.slug}`} className="video-showcase-link">{d.label} <ArrowRight size={14}/></Link>
+            </div>
+          ))}
+        </div>
+        <div style={{textAlign:'center',marginTop:32}}>
+          <Link to="/business" className="btn btn-gold btn-lg">Explore the Business Division <ArrowRight size={16}/></Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ═══════════════════════════════════════════════
    ROUTER — every route has a dedicated page
 ═══════════════════════════════════════════════ */
@@ -1722,6 +1958,10 @@ export default function PublicSite() {
         <Route path="/resources/wealth"  element={<Resources/>}/>
         <Route path="/resources/healing" element={<Resources/>}/>
         <Route path="/resources/tools"   element={<Resources/>}/>
+
+        {/* Business Division — new department, full route */}
+        <Route path="/business" element={<BusinessDivision/>}/>
+        {DIVISION.map(d=><Route key={d.slug} path={`/business/${d.slug}`} element={<DivisionDetail d={d}/>}/>)}
 
         {/* Other pages */}
         <Route path="/trust-center"       element={<TrustCenter/>}/>

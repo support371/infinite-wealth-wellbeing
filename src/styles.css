@@ -810,3 +810,14 @@ p  { line-height: 1.78; }
 .video-showcase-card .service-video{border-radius:0}
 .video-showcase-link{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;color:#f3e3ae;font-weight:700;text-decoration:none}
 @media(max-width:768px){.video-showcase-grid{grid-template-columns:1fr}.service-video-row{min-height:0}.service-video-detail{border-radius:18px}}
+
+/* Business Division */
+.division-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.division-grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.division-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-xs)}
+.division-card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.division-card-body h3{margin:0}
+.division-card-body p{color:var(--text-muted);font-size:.92rem;line-height:1.65;flex:1;margin:0}
+.division-cta{margin-top:44px;text-align:center;background:linear-gradient(135deg,var(--ink-800),var(--ink-900));color:#fff;border-radius:24px;padding:44px 28px}
+.division-cta p{color:rgba(255,255,255,.72);max-width:680px;margin:12px auto 24px;line-height:1.7}
+@media(max-width:640px){.division-grid{grid-template-columns:1fr}}
