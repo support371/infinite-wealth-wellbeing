@@ -1749,7 +1749,7 @@ const DIVISION = [
     label:'Digital Store', title:'Products, Courses &', titleEm:'Digital Goods.',
     sub:'A modern storefront for wellness products, digital courses, guides and member goods — secure checkout, delivered anywhere.',
     card:'Wellness products plus digital courses and guides in one modern storefront — buy once, access anywhere.',
-    intro:['The Wellness Store carries the herbal and natural products our practitioners actually use: teas, tinctures, body care and home wellness essentials, selected for quality and purpose.','Browse by outcome, read the guidance that accompanies each product, and continue to secure checkout. Members receive store benefits as part of their tier.'],
+    intro:['The Digital Store carries wellness products, digital courses, guides and member goods in one modern storefront — selected for quality and purpose, delivered anywhere.','Browse by outcome, access digital goods instantly after checkout, and continue to secure payment. Members receive store benefits as part of their tier.'],
     features:[
       {icon:<Leaf size={18}/>,title:'Practitioner-Selected',desc:'Every product is chosen by the healing team — nothing is listed that we would not use ourselves.'},
       {icon:<BookOpen size={18}/>,title:'Guidance With Every Order',desc:'Clear usage guidance accompanies each product so you can follow your protocol with confidence.'},
@@ -1785,7 +1785,7 @@ const DIVISION = [
     label:'Corporate & Infrastructure', title:'Performance for', titleEm:'Your Organization.',
     sub:'Corporate wellness, financial well-being, property and infrastructure advisory packages for companies, churches and organizations.',
     card:'Team wellness, financial well-being and infrastructure advisory for organizations — steadier people, stronger operations.',
-    intro:['Corporate Wellness brings the Infinite Wealth & Well-Being method into workplaces, churches and organizations: guided breathing and movement, stress recovery, financial well-being education and practitioner-led team sessions.','Packages are tailored to your team size and rhythm — from a single wellness day to an ongoing monthly program that supports retention, morale and focus.'],
+    intro:['Corporate & Infrastructure brings the Infinite Wealth & Well-Being method into workplaces, churches and organizations: team wellness, financial well-being education, property and infrastructure advisory, and practitioner-led sessions.','Packages are tailored to your team size and rhythm — from a single wellness day to an ongoing monthly program that supports retention, morale and focus.'],
     features:[
       {icon:<Activity size={18}/>,title:'Team Wellness Sessions',desc:'Guided breathing, movement and stress-recovery sessions delivered on-site or virtually.'},
       {icon:<DollarSign size={18}/>,title:'Financial Well-being',desc:'Practical money education that reduces financial stress across your whole team.'},
