@@ -61,10 +61,19 @@ const VIDEO = {
   ministryPrayer: '/media/videos/ministry-prayer.mp4',
   programsEvents: '/media/videos/programs-events.mp4',
   donateCommunity: '/media/videos/donate-community.mp4',
+  heroModern: '/media/videos/hero-modern.mp4',
+  wealthRealEstate: '/media/videos/wealth-realestate.mp4',
+  digitalAssets: '/media/videos/digital-assets.mp4',
+  assetInfrastructure: '/media/videos/asset-infrastructure.mp4',
+  divisionHubModern: '/media/videos/division-hub-modern.mp4',
+  affiliatesModern: '/media/videos/affiliates-modern.mp4',
 };
 /* Every card gets its own tailored video; no video repeats on a page.
    Service detail pages: hero = that service, card = next service in its lane. */
 const NEXT_VIDEO = {
+  '/media/videos/wealth-realestate.mp4': ['/media/videos/digital-assets.mp4', 'Digital Assets & Investment'],
+  '/media/videos/digital-assets.mp4': ['/media/videos/asset-infrastructure.mp4', 'Infrastructure & Asset Protection'],
+  '/media/videos/asset-infrastructure.mp4': ['/media/videos/financial-education.mp4', 'Financial Education'],
   [VIDEO.wealthEmpowerment]: [VIDEO.investmentStrategy, 'Investment Strategy'],
   [VIDEO.investmentStrategy]: [VIDEO.assetProtection, 'Asset Protection'],
   [VIDEO.assetProtection]: [VIDEO.financialEducation, 'Financial Education'],
@@ -97,12 +106,12 @@ const NAV = [
     label: 'Wealth',
     href: '/wealth',
     children: [
-      { icon: <TrendingUp size={15}/>,  label: 'Wealth Empowerment',    desc: 'Financial strategy & planning',         href: '/wealth/empowerment' },
-      { icon: <BarChart2 size={15}/>,   label: 'Investment Strategy',   desc: 'Portfolio & asset management',          href: '/wealth/investment' },
-      { icon: <Shield size={15}/>,      label: 'Asset Protection',      desc: 'Defend what you build',                 href: '/wealth/protection' },
+      { icon: <TrendingUp size={15}/>,  label: 'Property & Wealth',    desc: 'Real estate & wealth strategy',         href: '/wealth/empowerment' },
+      { icon: <BarChart2 size={15}/>,   label: 'Digital Assets & Investment',   desc: 'Digital assets & portfolios',          href: '/wealth/investment' },
+      { icon: <Shield size={15}/>,      label: 'Infrastructure & Protection',      desc: 'Assets, infrastructure, security',                 href: '/wealth/protection' },
       { icon: <BookOpen size={15}/>,    label: 'Financial Education',   desc: 'Workshops & learning tracks',           href: '/wealth/education' },
-      { icon: <Briefcase size={15}/>,   label: 'Business Wealth',       desc: 'Entrepreneur financial strategy',       href: '/wealth/business' },
-      { icon: <Users size={15}/>,       label: 'Community Prosperity',  desc: 'Group wealth-building programs',        href: '/wealth/community' },
+      { icon: <Briefcase size={15}/>,   label: 'Business & Real Estate',       desc: 'Enterprise & property strategy',       href: '/wealth/business' },
+      { icon: <Users size={15}/>,       label: 'Community Investment',  desc: 'Shared ownership & prosperity',        href: '/wealth/community' },
     ],
     cols: 3,
   },
@@ -168,10 +177,10 @@ const NAV = [
     children: [
       { icon: <BookOpen size={15}/>,  label: 'Courses & Masterclasses', desc: 'Learn at your own pace',            href: '/business/courses' },
       { icon: <Users size={15}/>,     label: 'Membership Community',    desc: 'Monthly sessions & circles',        href: '/business/membership' },
-      { icon: <Gift size={15}/>,      label: 'Wellness Store',          desc: 'Herbal & natural products',         href: '/business/store' },
-      { icon: <UserCheck size={15}/>, label: 'Practitioner Directory',  desc: 'Find your practitioner',            href: '/business/directory' },
+      { icon: <Gift size={15}/>,      label: 'Digital Store',          desc: 'Products, courses & digital goods',         href: '/business/store' },
+      { icon: <UserCheck size={15}/>, label: 'Expert Directory',  desc: 'Practitioners & specialists',            href: '/business/directory' },
       { icon: <Sun size={15}/>,       label: 'Retreats & Events',       desc: 'Gather, heal, renew',               href: '/business/retreats' },
-      { icon: <Briefcase size={15}/>, label: 'Corporate Wellness',      desc: 'Wellness for your team',            href: '/business/corporate' },
+      { icon: <Briefcase size={15}/>, label: 'Corporate & Infrastructure',      desc: 'Teams, property & performance',            href: '/business/corporate' },
       { icon: <Zap size={15}/>,       label: 'Content Subscriptions',   desc: 'Daily guidance delivered',          href: '/business/subscriptions' },
       { icon: <Globe size={15}/>,     label: 'Affiliate Partners',      desc: 'Grow with us',                      href: '/business/affiliates' },
     ],
@@ -182,6 +191,22 @@ const NAV = [
 ];
 
 /* ─── SCROLL TO TOP ON ROUTE CHANGE ─── */
+
+/* Working form submission: opens the visitor's email app addressed to the
+   team inbox with every field prefilled — no dead buttons, no fake payment. */
+function submitLead(subject) {
+  return (e) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const lines = [...data.entries()].filter(([,v])=>String(v).trim()).map(([k,v])=>`${k}: ${v}`);
+    const body = encodeURIComponent(lines.join('\n'));
+    window.location.href = `mailto:hello@infinitewealthwellbeing.org?subject=${encodeURIComponent(subject)}&body=${body}`;
+    e.currentTarget.reset();
+    const note = e.currentTarget.querySelector('.form-sent-note');
+    if (note) note.textContent = 'Your email app is opening with your details ready — press Send there and our team will reply.';
+  };
+}
+
 function ScrollTop() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -332,10 +357,10 @@ function Footer() {
               </div>
               <div>
                 <div className="footer-brand-name">Infinite Wealth &amp; Well-being</div>
-                <div className="footer-brand-sub">Wealth · Well-being · Ministry · Hartford CT</div>
+                <div className="footer-brand-sub">Real Estate · Digital Assets · Well-being · Hartford CT</div>
               </div>
             </div>
-            <p className="footer-about">One unified platform — financial empowerment, holistic healing, and spiritual well-being — led by Leonard M. Diana, Ambassador of Hartford, CT.</p>
+            <p className="footer-about">One modern platform — real estate, infrastructure, digital assets, business growth and whole-life well-being — led by Leonard M. Diana, Hartford, CT.</p>
             <div className="footer-socials">
               <Link to="/store" className="footer-social-btn" aria-label="Leonard Store">LS</Link>
               <Link to="/workspaces" className="footer-social-btn" aria-label="Member workspace">IW</Link>
@@ -391,7 +416,7 @@ function HeroVideo() {
     observer.observe(video);
     return () => observer.disconnect();
   }, []);
-  return <video ref={videoRef} src="/media/redesign/hero-30s.mp4" poster={I.hero1} autoPlay muted loop playsInline preload="auto" aria-label="Infinite Wealth and Well-being community introduction" />;
+  return <video ref={videoRef} src={VIDEO.heroModern} poster={I.hero1} autoPlay muted loop playsInline preload="auto" aria-label="Infinite Wealth and Well-being community introduction" />;
 }
 
 function ServiceVideo({ video, poster, label, variant = 'card' }) {
@@ -459,7 +484,7 @@ function VideoShowcase() {
 function PageHero({ img, video, label, title, titleEm, sub, am = false, breadcrumb = [] }) {
   return (
     <div className="page-hero">
-      {<video className="page-hero-video" src={video || '/media/redesign/hero-30s.mp4'} poster={img} autoPlay muted loop playsInline preload="auto" aria-hidden="true"/>}
+      {<video className="page-hero-video" src={video || VIDEO.heroModern} poster={img} autoPlay muted loop playsInline preload="auto" aria-hidden="true"/>}
       <div className="page-hero-overlay"/>
       <div className="container">
         {/* Breadcrumb */}
@@ -575,7 +600,7 @@ function Home() {
         </div>
         <div className="hero-content">
           <div className="hero-label-row">
-            <div className="hero-pill"><div className="hero-pill-dot"/><span>Wealth · Well-being · Ministry · Hartford, CT</span></div>
+            <div className="hero-pill"><div className="hero-pill-dot"/><span>Real Estate · Infrastructure · Digital Assets · Well-being</span></div>
             <div className="hero-label-line"/>
           </div>
           <h1 className="hero-headline">
@@ -583,13 +608,13 @@ function Home() {
             <em>Wealth</em> <span style={{fontStyle:'normal'}}>&amp;</span>
             <span className="line-break"><em>Well-being</em></span>
           </h1>
-          <p className="hero-body">One unified platform — financial empowerment, holistic healing, and spiritual well-being — guided by Leonard M. Diana, Alignable Alliance Ambassador of Hartford, CT.</p>
+          <p className="hero-body">One modern platform for property, infrastructure, digital assets, business growth and whole-life well-being — guided by Leonard M. Diana, Hartford, CT.</p>
           <div className="hero-cta-row">
             <Link to="/membership/apply" className="btn btn-gold btn-lg">Begin Your Journey <ArrowRight size={18}/></Link>
             <Link to="/about" className="btn btn-ghost btn-lg">Our Story</Link>
           </div>
           <div className="hero-focus" aria-label="Focus areas">
-            {['Wealth guidance','Holistic well-being','Community support','Hartford, CT'].map(f=><span key={f}>{f}</span>)}
+            {['Real estate','Digital assets','Business division','Well-being'].map(f=><span key={f}>{f}</span>)}
           </div>
         </div>
         <div className="hero-scroll-cue"><div className="scroll-line"/><span className="scroll-text">Scroll</span></div>
@@ -600,7 +625,7 @@ function Home() {
         <div className="marquee-inner" aria-hidden>
           {[...Array(2)].map((_,i)=>(
             <React.Fragment key={i}>
-              {['Wealth Empowerment','Investment Strategy','Asset Protection','Financial Education','Spiritual Healing','Herbal Medicine','Energy Wellness','Sound Therapy','Holistic Coaching','508(c)(1)(a) Ministry','Community Prosperity','Hartford CT'].map(t=>(
+              {['Real Estate','Infrastructure','Digital Assets','Business Division','Courses','Membership','Expert Directory','Corporate','Affiliates','Well-being','Ministry','Hartford CT'].map(t=>(
                 <span className="marquee-item" key={t}><span className="marquee-dot"/>{t}</span>
               ))}
             </React.Fragment>
@@ -612,7 +637,7 @@ function Home() {
       <section className="section-xs">
         <div className="container">
           <div className="stats-row">
-            {[{val:'Wealth',sup:'',label:'Guidance & Planning'},{val:'Well-being',sup:'',label:'Holistic Support'},{val:'Community',sup:'',label:'Connection & Learning'},{val:'Hartford',sup:'',label:'Connecticut Roots'}].map(s=>(
+            {[{val:'Property',sup:'',label:'Real Estate Strategy'},{val:'Digital',sup:'',label:'Assets & Platforms'},{val:'Business',sup:'',label:'Eight Departments'},{val:'Well-being',sup:'',label:'Whole-Life Support'}].map(s=>(
               <div className="stat-cell" key={s.label}><div className="stat-value">{s.val}<sup>{s.sup}</sup></div><div className="stat-label">{s.label}</div></div>
             ))}
           </div>
@@ -667,16 +692,16 @@ function Home() {
           </div>
           <div className="bento-grid">
             <Link to="/wealth/empowerment" className="bento-card col-span-7">
-              <ServiceVideo video={VIDEO.wealthEmpowerment} poster={I.wealth} label="Wealth Empowerment" variant="bento-short"/>
-              <div className="bento-card-body"><div className="bento-card-icon"><TrendingUp/></div><h3>Wealth Empowerment</h3><p>Financial literacy, debt elimination, and generational wealth planning for every income level.</p><div className="bento-arrow">Explore <ChevronRight size={14}/></div></div>
+              <ServiceVideo video={VIDEO.wealthRealEstate} poster={I.wealth} label="Property and Wealth Empowerment" variant="bento-short"/>
+              <div className="bento-card-body"><div className="bento-card-icon"><TrendingUp/></div><h3>Property &amp; Wealth Empowerment</h3><p>Real-estate readiness, ownership strategy and generational wealth planning for every income level.</p><div className="bento-arrow">Explore <ChevronRight size={14}/></div></div>
             </Link>
             <Link to="/wealth/investment" className="bento-card col-span-5">
-              <ServiceVideo video={VIDEO.investmentStrategy} poster={I.invest} label="Investment Strategy" variant="bento-short"/>
-              <div className="bento-card-body"><div className="bento-card-icon"><BarChart2/></div><h3>Investment Strategy</h3><p>Portfolio construction and long-term investment planning tailored to your goals.</p><div className="bento-arrow">Explore <ChevronRight size={14}/></div></div>
+              <ServiceVideo video={VIDEO.digitalAssets} poster={I.invest} label="Digital Assets and Investment Strategy" variant="bento-short"/>
+              <div className="bento-card-body"><div className="bento-card-icon"><BarChart2/></div><h3>Digital Assets &amp; Investment</h3><p>Digital-asset education, portfolio construction and long-term planning tailored to your goals.</p><div className="bento-arrow">Explore <ChevronRight size={14}/></div></div>
             </Link>
             <Link to="/wealth/protection" className="bento-card col-span-4 dark">
-              <ServiceVideo video={VIDEO.assetProtection} poster={I.protect} label="Asset Protection" variant="bento"/>
-              <div className="bento-card-body"><div className="bento-card-icon"><Shield/></div><h3>Asset Protection</h3><p>Legal structures and risk management to defend what you build.</p><div className="bento-arrow">Explore <ChevronRight size={14}/></div></div>
+              <ServiceVideo video={VIDEO.assetInfrastructure} poster={I.protect} label="Infrastructure and Asset Protection" variant="bento"/>
+              <div className="bento-card-body"><div className="bento-card-icon"><Shield/></div><h3>Infrastructure &amp; Asset Protection</h3><p>Property, infrastructure and legal structures that defend what you build.</p><div className="bento-arrow">Explore <ChevronRight size={14}/></div></div>
             </Link>
             <Link to="/wealth/education" className="bento-card col-span-4">
               <ServiceVideo video={VIDEO.financialEducation} poster={I.educate} label="Financial Education" variant="bento"/>
@@ -798,7 +823,7 @@ function Home() {
                 <h2 style={{color:'white'}}>Invest in the Community</h2>
                 <p>Fund financial literacy scholarships, free community healing events, and Hartford outreach.</p>
                 <div className="donate-amounts">
-                  {['$25','$50','$100','$250','Custom'].map(a=><button key={a} className={`donate-pill${donateAmt===a?' selected':''}`} onClick={()=>setDonateAmt(a)}>{a}</button>)}
+                  {['$25','$50','$100','$250','Custom'].map(a=><button type="button" key={a} className={`donate-pill${donateAmt===a?' selected':''}`} onClick={()=>setDonateAmt(a)}>{a}</button>)}
                 </div>
               </div>
               <div className="cta-banner-actions">
@@ -938,7 +963,7 @@ const wealthRelated = [
 ];
 
 function WealthEmpowerment() {
-  return <ServicePage img={I.wealth} video={VIDEO.wealthEmpowerment} label="Wealth Services" am={false}
+  return <ServicePage img={I.wealth} video={VIDEO.wealthRealEstate} label="Wealth Services" am={false}
     breadcrumb={[{label:'Wealth',href:'/wealth'},{label:'Wealth Empowerment',href:'/wealth/empowerment'}]}
     title="Wealth" titleEm="Empowerment."
     sub="Comprehensive financial literacy, debt elimination, and generational wealth planning — for every income level."
@@ -959,7 +984,7 @@ function WealthEmpowerment() {
 }
 
 function WealthInvestment() {
-  return <ServicePage img={I.invest} video={VIDEO.investmentStrategy} label="Wealth Services" am={false}
+  return <ServicePage img={I.invest} video={VIDEO.digitalAssets} label="Wealth Services" am={false}
     breadcrumb={[{label:'Wealth',href:'/wealth'},{label:'Investment Strategy',href:'/wealth/investment'}]}
     title="Investment" titleEm="Strategy."
     sub="Portfolio construction, asset allocation, and long-term investment planning tailored to your goals and risk profile."
@@ -980,7 +1005,7 @@ function WealthInvestment() {
 }
 
 function WealthProtection() {
-  return <ServicePage img={I.protect} video={VIDEO.assetProtection} label="Wealth Services" am={false}
+  return <ServicePage img={I.protect} video={VIDEO.assetInfrastructure} label="Wealth Services" am={false}
     breadcrumb={[{label:'Wealth',href:'/wealth'},{label:'Asset Protection',href:'/wealth/protection'}]}
     title="Asset" titleEm="Protection."
     sub="Legal structures, risk management, and estate planning that defend everything you've worked to build."
@@ -1067,13 +1092,13 @@ function WealthCommunity() {
 function Wealth() {
   return (
     <Layout>
-      <PageHero img={I.wealth} video={VIDEO.wealthOverview} label="Wealth Services" title="Build. Protect." titleEm="Grow." sub="Six comprehensive wealth service domains designed to create lasting prosperity for every member." breadcrumb={[{label:'Wealth',href:'/wealth'}]}/>
+      <PageHero img={I.wealth} video={VIDEO.heroModern} label="Wealth · Real Estate · Digital Assets" title="Build. Protect." titleEm="Grow." sub="Six comprehensive wealth service domains designed to create lasting prosperity for every member." breadcrumb={[{label:'Wealth',href:'/wealth'}]}/>
       <section className="section">
         <div className="container">
           {[
-            {img:I.wealth,video:VIDEO.wealthEmpowerment,href:'/wealth/empowerment',tag:'Core Service',title:'Wealth Empowerment',desc:'Financial literacy, debt elimination, and generational wealth planning. The foundation every financial journey needs.'},
-            {img:I.invest,video:VIDEO.investmentStrategy,href:'/wealth/investment',tag:'Advisory',title:'Investment Strategy',desc:'Portfolio construction and long-term investment planning tailored to your goals and risk tolerance.'},
-            {img:I.protect,video:VIDEO.assetProtection,href:'/wealth/protection',tag:'Protection',title:'Asset Protection',desc:'Legal structures, estate planning, and risk management frameworks that defend everything you build.'},
+            {img:I.wealth,video:VIDEO.wealthRealEstate,href:'/wealth/empowerment',tag:'Real Estate',title:'Property & Wealth Empowerment',desc:'Ownership readiness, property strategy and generational wealth planning — the foundation every builder needs.'},
+            {img:I.invest,video:VIDEO.digitalAssets,href:'/wealth/investment',tag:'Digital Assets',title:'Digital Assets & Investment',desc:'Digital-asset education, portfolio construction and long-term planning tailored to your goals and risk tolerance.'},
+            {img:I.protect,video:VIDEO.assetInfrastructure,href:'/wealth/protection',tag:'Infrastructure',title:'Infrastructure & Asset Protection',desc:'Property, infrastructure, estate and risk frameworks that defend everything you build.'},
             {img:I.educate,video:VIDEO.financialEducation,href:'/wealth/education',tag:'Education',title:'Financial Education',desc:'Workshops, seminars, and a growing resource library for every financial knowledge level.'},
             {img:I.business,video:VIDEO.businessWealth,href:'/wealth/business',tag:'Entrepreneurs',title:'Business Wealth',desc:'Entrepreneur-focused strategy from startup cash flow to exit planning and everything between.'},
             {img:I.community,video:VIDEO.communityProsperity,href:'/wealth/community',tag:'Community',title:'Community Prosperity',desc:'Group wealth-building cohorts and peer networks that accelerate everyone\'s financial progress.'},
@@ -1408,7 +1433,7 @@ function MemberBenefits() {
 function MemberApply() {
   return (
     <Layout>
-      <PageHero img={I.about1} video={VIDEO.membershipJourney} label="Apply Now" title="Your Journey" titleEm="Begins Here." sub="Complete this short form and our team will welcome you within 24 hours." breadcrumb={[{label:'Membership',href:'/membership'},{label:'Apply',href:'/membership/apply'}]}/>
+      <PageHero img={I.about1} video={VIDEO.membershipJourney} label="Apply Now" title="Your Journey" titleEm="Begins Here." sub="Complete this short form — it opens your email app ready to send, and our team replies personally." breadcrumb={[{label:'Membership',href:'/membership'},{label:'Apply',href:'/membership/apply'}]}/>
       <section className="section section-dark">
         <div className="container">
           <div className="contact-wrap">
@@ -1428,24 +1453,25 @@ function MemberApply() {
                 </div>
               ))}
             </div>
-            <div className="contact-card">
+            <form className="contact-card" onSubmit={submitLead('IWW Membership Application')}>
               <h3>Membership Application</h3>
               <p>No commitment required for the free Explorer tier.</p>
               <div className="form-row2">
-                <div className="field"><label>First Name</label><input type="text" placeholder="Your name"/></div>
-                <div className="field"><label>Last Name</label><input type="text" placeholder="Last name"/></div>
+                <div className="field"><label>First Name</label><input name="First name" required type="text" placeholder="Your name"/></div>
+                <div className="field"><label>Last Name</label><input name="Last name" type="text" placeholder="Last name"/></div>
               </div>
-              <div className="field"><label>Email Address</label><input type="email" placeholder="your@email.com"/></div>
+              <div className="field"><label>Email Address</label><input name="Email" required type="email" placeholder="your@email.com"/></div>
               <div className="field"><label>Membership Tier</label>
-                <select><option>Explorer (Free)</option><option>Member ($49/mo)</option><option>Guardian ($149/mo)</option></select>
+                <select name="Membership tier"><option>Explorer (Free)</option><option>Member ($49/mo)</option><option>Guardian ($149/mo)</option></select>
               </div>
               <div className="field"><label>Primary Interest</label>
-                <select><option>Wealth & Financial Planning</option><option>Holistic Health & Healing</option><option>Spiritual Well-being & Ministry</option><option>Community & Connection</option><option>All of the Above</option></select>
+                <select name="Primary interest"><option>Real Estate & Wealth Planning</option><option>Digital Assets & Investment</option><option>Business Division</option><option>Holistic Health & Healing</option><option>Spiritual Well-being & Ministry</option><option>Community & Connection</option><option>All of the Above</option></select>
               </div>
-              <div className="field"><label>Tell Us About Yourself</label><textarea placeholder="Share what brings you here..."/></div>
-              <button className="btn btn-gold btn-lg" style={{width:'100%',justifyContent:'center'}}>Submit Application <ArrowRight size={16}/></button>
+              <div className="field"><label>Tell Us About Yourself</label><textarea name="About" placeholder="Share what brings you here..."/></div>
+              <button type="submit" className="btn btn-gold btn-lg" style={{width:'100%',justifyContent:'center'}}>Submit Application <ArrowRight size={16}/></button>
+              <p className="form-sent-note" role="status" style={{fontSize:12.5,color:'var(--gold-700)',textAlign:'center',marginTop:10}}></p>
               <p style={{fontSize:12,color:'var(--text-faint)',textAlign:'center',marginTop:13,display:'flex',alignItems:'center',justifyContent:'center',gap:5}}><Shield size={11}/> All applications held in complete confidence</p>
-            </div>
+            </form>
           </div>
         </div>
       </section>
@@ -1590,24 +1616,25 @@ function Donate() {
                 ))}
               </div>
             </div>
-            <div className="contact-card">
+            <form className="contact-card" onSubmit={submitLead('IWW Contribution Pledge')}>
               <h3>Make a Contribution</h3>
               <p>Every gift creates lasting impact in our community.</p>
               <label style={{display:'block',fontSize:10.5,fontWeight:700,letterSpacing:'0.10em',textTransform:'uppercase',color:'var(--text-faint)',marginBottom:9}}>Select Amount</label>
               <div className="donate-amounts" style={{marginTop:0,marginBottom:20}}>
                 {['$25','$50','$100','$250','Custom'].map(a=>(
-                  <button key={a} className={`donate-pill${amt===a?' selected':''}`} onClick={()=>setAmt(a)} style={{background:amt===a?'linear-gradient(135deg,var(--gold-400),var(--gold-600))':'rgba(196,146,42,0.06)',border:amt===a?'none':'1.5px solid var(--border-dark)',color:amt===a?'white':'var(--gold-700)'}}>{a}</button>
+                  <button type="button" key={a} className={`donate-pill${amt===a?' selected':''}`} onClick={()=>setAmt(a)} style={{background:amt===a?'linear-gradient(135deg,var(--gold-400),var(--gold-600))':'rgba(196,146,42,0.06)',border:amt===a?'none':'1.5px solid var(--border-dark)',color:amt===a?'white':'var(--gold-700)'}}>{a}</button>
                 ))}
               </div>
               <div className="form-row2">
-                <div className="field"><label>First Name</label><input type="text" placeholder="Jane"/></div>
-                <div className="field"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+                <div className="field"><label>First Name</label><input name="First name" required type="text" placeholder="Jane"/></div>
+                <div className="field"><label>Last Name</label><input name="Last name" type="text" placeholder="Smith"/></div>
               </div>
-              <div className="field"><label>Email</label><input type="email" placeholder="jane@example.com"/></div>
-              <div className="field"><label>Dedication (Optional)</label><input type="text" placeholder="In honor / memory of..."/></div>
-              <button className="btn btn-gold btn-lg" style={{width:'100%',justifyContent:'center',marginTop:8}}><Gift size={17}/> Complete Donation</button>
-              <p style={{fontSize:12,color:'var(--text-faint)',textAlign:'center',marginTop:13,display:'flex',alignItems:'center',justifyContent:'center',gap:5}}><Shield size={11}/> Secure · Tax receipt provided · 100% mission-directed</p>
-            </div>
+              <div className="field"><label>Email</label><input name="Email" required type="email" placeholder="jane@example.com"/></div>
+              <div className="field"><label>Dedication (Optional)</label><input name="Dedication" type="text" placeholder="In honor / memory of..."/></div><input type="hidden" name="Pledge amount" value={amt}/>
+              <button type="submit" className="btn btn-gold btn-lg" style={{width:'100%',justifyContent:'center',marginTop:8}}><Gift size={17}/> Pledge This Contribution</button>
+              <p className="form-sent-note" role="status" style={{fontSize:12.5,color:'var(--gold-700)',textAlign:'center',marginTop:10}}></p>
+              <p style={{fontSize:12,color:'var(--text-faint)',textAlign:'center',marginTop:13,display:'flex',alignItems:'center',justifyContent:'center',gap:5}}><Shield size={11}/> No payment is taken here — our team replies with secure payment options</p>
+            </form>
           </div>
         </div>
       </section>
@@ -1630,7 +1657,7 @@ function Contact() {
                 {icon:<Mail size={17}/>,t:'Email Us',d:'hello@infinitewealthwellbeing.org'},
                 {icon:<Phone size={17}/>,t:'Call Us',d:'401-702-2460'},
                 {icon:<MapPin size={17}/>,t:'Location',d:'Hartford, CT — serving locally and online'},
-                {icon:<Clock size={17}/>,t:'Response Time',d:'All inquiries answered within 24 business hours'},
+                {icon:<Clock size={17}/>,t:'Response Time',d:'Personal reply from our team'},
               ].map(d=>(
                 <div className="contact-detail-item" key={d.t}>
                   <div className="contact-detail-icon">{d.icon}</div>
@@ -1638,24 +1665,25 @@ function Contact() {
                 </div>
               ))}
             </div>
-            <div className="contact-card">
+            <form className="contact-card" onSubmit={submitLead('IWW Website Message')}>
               <h3>Send a Message</h3>
-              <p>Our team responds personally within one business day.</p>
+              <p>Our team responds personally to every message.</p>
               <div className="form-row2">
-                <div className="field"><label>First Name</label><input type="text" placeholder="Jane"/></div>
-                <div className="field"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+                <div className="field"><label>First Name</label><input name="First name" required type="text" placeholder="Jane"/></div>
+                <div className="field"><label>Last Name</label><input name="Last name" type="text" placeholder="Smith"/></div>
               </div>
-              <div className="field"><label>Email Address</label><input type="email" placeholder="your@email.com"/></div>
+              <div className="field"><label>Email Address</label><input name="Email" required type="email" placeholder="your@email.com"/></div>
               <div className="field"><label>Subject</label>
-                <select>
-                  <option>General Inquiry</option><option>Wealth Advisory</option><option>Membership Questions</option>
+                <select name="Topic">
+                  <option>General Inquiry</option><option>Real Estate & Wealth Advisory</option><option>Digital Assets</option><option>Business Division</option><option>Membership Questions</option>
                   <option>Prayer Request</option><option>Healing Service Booking</option><option>Ministry Partnership</option>
                   <option>Retreat Information</option><option>Donation Enquiry</option><option>Technical Support</option>
                 </select>
               </div>
-              <div className="field"><label>Message</label><textarea placeholder="How can we serve you?"/></div>
-              <button className="btn btn-gold btn-lg" style={{width:'100%',justifyContent:'center'}}>Send Message <ArrowRight size={16}/></button>
-            </div>
+              <div className="field"><label>Message</label><textarea name="Message" required placeholder="How can we serve you?"/></div>
+              <button type="submit" className="btn btn-gold btn-lg" style={{width:'100%',justifyContent:'center'}}>Send Message <ArrowRight size={16}/></button>
+              <p className="form-sent-note" role="status" style={{fontSize:12.5,color:'var(--gold-700)',textAlign:'center',marginTop:10}}></p>
+            </form>
           </div>
         </div>
       </section>
@@ -1718,9 +1746,9 @@ const DIVISION = [
     ],
     cta:{label:'Apply for Membership',href:'/membership/apply'} },
   { slug:'store', video:'/media/videos/division-store.mp4', poster:I.herbal, icon:<Gift size={19}/>,
-    label:'Wellness Store', title:'Herbal & Wellness', titleEm:'Products.',
-    sub:'Herbal, natural and wellness products selected by our practitioners — the tools of the practice, delivered to your home.',
-    card:'Herbal and natural wellness products chosen by our practitioners to support your protocol at home, between sessions.',
+    label:'Digital Store', title:'Products, Courses &', titleEm:'Digital Goods.',
+    sub:'A modern storefront for wellness products, digital courses, guides and member goods — secure checkout, delivered anywhere.',
+    card:'Wellness products plus digital courses and guides in one modern storefront — buy once, access anywhere.',
     intro:['The Wellness Store carries the herbal and natural products our practitioners actually use: teas, tinctures, body care and home wellness essentials, selected for quality and purpose.','Browse by outcome, read the guidance that accompanies each product, and continue to secure checkout. Members receive store benefits as part of their tier.'],
     features:[
       {icon:<Leaf size={18}/>,title:'Practitioner-Selected',desc:'Every product is chosen by the healing team — nothing is listed that we would not use ourselves.'},
@@ -1730,9 +1758,9 @@ const DIVISION = [
     ],
     cta:{label:'Visit the Store',href:'/store'} },
   { slug:'directory', video:'/media/videos/division-directory.mp4', poster:I.community, icon:<UserCheck size={19}/>,
-    label:'Practitioner Directory', title:'Find Your', titleEm:'Practitioner.',
-    sub:'A trusted directory of vetted holistic practitioners — find the right specialist for your wealth, health and wholeness journey.',
-    card:'Vetted holistic practitioners across wealth, healing and coaching — find the right specialist and book with confidence.',
+    label:'Expert Directory', title:'Find Your', titleEm:'Specialist.',
+    sub:'A trusted directory of vetted practitioners, property and digital-asset specialists, coaches and advisors — book with confidence.',
+    card:'Vetted practitioners, property, business and digital specialists in one directory — find and book the right expert.',
     intro:['The Practitioner Directory connects members and guests with vetted specialists across every dimension of the platform: wealth advisors, herbalists, energy and sound practitioners, coaches and ministry caregivers.','Every listed practitioner is reviewed against our standards before appearing in the directory, so a referral inside Infinite Wealth & Well-Being always carries our trust.'],
     features:[
       {icon:<UserCheck size={18}/>,title:'Vetted Practitioners',desc:'Each practitioner is reviewed for training, character and alignment with our covenant standards.'},
@@ -1754,9 +1782,9 @@ const DIVISION = [
     ],
     cta:{label:'See Programs & Events',href:'/programs'} },
   { slug:'corporate', video:'/media/videos/division-corporate.mp4', poster:I.business, icon:<Briefcase size={19}/>,
-    label:'Corporate Wellness', title:'Wellness for', titleEm:'Your Team.',
-    sub:'Holistic wellness and financial well-being packages for companies, churches and organizations that care for their people.',
-    card:'Wellness and financial well-being packages for companies and organizations — healthier, steadier, more focused teams.',
+    label:'Corporate & Infrastructure', title:'Performance for', titleEm:'Your Organization.',
+    sub:'Corporate wellness, financial well-being, property and infrastructure advisory packages for companies, churches and organizations.',
+    card:'Team wellness, financial well-being and infrastructure advisory for organizations — steadier people, stronger operations.',
     intro:['Corporate Wellness brings the Infinite Wealth & Well-Being method into workplaces, churches and organizations: guided breathing and movement, stress recovery, financial well-being education and practitioner-led team sessions.','Packages are tailored to your team size and rhythm — from a single wellness day to an ongoing monthly program that supports retention, morale and focus.'],
     features:[
       {icon:<Activity size={18}/>,title:'Team Wellness Sessions',desc:'Guided breathing, movement and stress-recovery sessions delivered on-site or virtually.'},
@@ -1777,7 +1805,7 @@ const DIVISION = [
       {icon:<CheckCircle size={18}/>,title:'Simple to Start or Pause',desc:'Begin through membership, and manage your subscription with clear, honest terms.'},
     ],
     cta:{label:'Start Through Membership',href:'/membership/apply'} },
-  { slug:'affiliates', video:'/media/videos/division-affiliates.mp4', poster:I.wealth, icon:<Globe size={19}/>,
+  { slug:'affiliates', video:'/media/videos/affiliates-modern.mp4', poster:I.wealth, icon:<Globe size={19}/>,
     label:'Affiliate Partners', title:'Grow With', titleEm:'Us.',
     sub:'Partner with Infinite Wealth & Well-Being — share trusted wellness products and programs, and earn with integrity.',
     card:'Share trusted products and programs with your audience and earn through a partnership built on integrity and care.',
@@ -1807,9 +1835,9 @@ function DivisionCard({ d }) {
 function BusinessDivision() {
   return (
     <Layout>
-      <PageHero img={I.community} video="/media/videos/division-hub.mp4" label="Business Division"
+      <PageHero img={I.community} video={VIDEO.divisionHubModern} label="Business Division"
         title="One Division," titleEm="Every Route to Grow."
-        sub="The new business department of Infinite Wealth & Well-Being — courses, membership, store, directory, retreats, corporate wellness, subscriptions and affiliate partners, under one roof."
+        sub="The modern business division of Infinite Wealth & Well-Being — courses, membership, digital store, expert directory, retreats, corporate & infrastructure, subscriptions and affiliate partners."
         breadcrumb={[{label:'Business Division',href:'/business'}]}/>
       <section className="section">
         <div className="container">
@@ -1884,7 +1912,7 @@ function DivisionHomeStrip() {
           <span className="label">New Business Division</span>
           <div className="divider center"><div className="divider-line"/><div className="divider-dot"/><div className="divider-line"/></div>
           <h2>More Ways to Grow — Every Day</h2>
-          <p>Courses, store, retreats, corporate wellness and more — a full division built so your progress never waits for the next session.</p>
+          <p>Courses, digital store, retreats, corporate &amp; infrastructure and more — a full division built so progress never waits for the next session.</p>
         </div>
         <div className="video-showcase-grid">
           {picks.map(d=>(
